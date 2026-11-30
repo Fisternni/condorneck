@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CONDOR NECK — Proyecto Audiovisual, Música & Live Show</title>
-  <meta name="description" content="CONDOR NECK — Proyecto audiovisual, musical y performático desarrollado por Jorge Castro (Fisternni) en Córdoba, Argentina. Videoclips, música experimental, Live Show y cine expandido." />
+  <title>CONDOR NECK — Archive, Music & Live Broadcast / Córdoba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0c0c0b;
-      --bg-elevated: #141413;
-      --bg-card: #181816;
-      --border: #2a2926;
-      --border-strong: #3e3c37;
-      --text: #eae6df;
-      --text-muted: #9e9990;
-      --text-dim: #6e6a63;
-      --accent: #d6cfc2;
-      --accent-warm: #c4a97d;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-      --font-mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+      --bg: #070707;
+      --bg-panel: #0d0d0d;
+      --bg-hover: #141414;
+      --fg: #f3f1ed;
+      --fg-dim: #8c8881;
+      --fg-mid: #c4bfb6;
+      --line: #242424;
+      --line-hard: #f3f1ed;
+      --signal: #e23d28;
+      --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+      --display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     * {
@@ -29,315 +30,372 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      line-height: 1.6;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
     body {
-      position: relative;
       min-height: 100vh;
       overflow-x: hidden;
-    }
-
-    /* Subtle analog film grain overlay */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0.032;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
     a {
       color: inherit;
       text-decoration: none;
-      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Top Bar */
-    header {
+    /* TOP BROADCAST BAR (NTS STYLE) */
+    .broadcast-bar {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(12, 12, 11, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      border-bottom: 1px solid var(--line-hard);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: stretch;
+      min-height: 46px;
     }
 
-    .nav-inner {
+    .b-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 16px;
+      border-right: 1px solid var(--line);
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .b-brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--fg);
+      object-fit: cover;
+    }
+
+    .b-status {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
+      padding: 0 16px;
       gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--border-strong);
-      object-fit: cover;
-      background: #000;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text);
-    }
-
-    .brand-sub {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-
-    nav.desktop-nav {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    nav.desktop-nav a {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    nav.desktop-nav a:hover {
-      color: var(--text);
-    }
-
-    .lang-switch {
-      display: inline-flex;
-      border: 1px solid var(--border-strong);
-      border-radius: 2px;
       overflow: hidden;
     }
 
-    .lang-btn {
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .rec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--signal);
+      display: inline-block;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .b-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fg-dim);
+    }
+
+    .b-nav a:hover {
+      color: var(--fg);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .b-controls {
+      display: flex;
+      align-items: stretch;
+      border-left: 1px solid var(--line);
+    }
+
+    .lang-toggle {
       background: transparent;
       border: none;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      padding: 6px 10px;
+      color: var(--fg-dim);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0 14px;
       cursor: pointer;
+      border-right: 1px solid var(--line);
+      transition: background 0.12s, color 0.12s;
     }
 
-    .lang-btn.active {
-      background: var(--text);
+    .lang-toggle:last-child {
+      border-right: none;
+    }
+
+    .lang-toggle.active {
+      background: var(--fg);
       color: var(--bg);
-      font-weight: 700;
     }
 
-    /* Hero */
-    .hero {
-      padding: 72px 0 64px;
-      border-bottom: 1px solid var(--border);
+    /* MAIN GRID SHELL */
+    .shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
     }
 
-    .hero-grid {
+    /* HERO EDITORIAL / NTS SPLIT */
+    .hero-split {
       display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 48px;
-      align-items: center;
+      grid-template-columns: 1.15fr 0.85fr;
+      border-bottom: 1px solid var(--line-hard);
     }
 
-    .kicker {
-      font-family: var(--font-mono);
+    .hero-left {
+      padding: 40px 28px 32px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
       font-size: 0.72rem;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 16px;
+      color: var(--fg-dim);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
     }
 
     h1 {
-      font-size: clamp(2.5rem, 6vw, 4.4rem);
+      font-family: var(--display);
+      font-size: clamp(3.2rem, 7.5vw, 6.2rem);
       font-weight: 700;
-      letter-spacing: 0.08em;
-      line-height: 1.04;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
       text-transform: uppercase;
-      margin-bottom: 24px;
+      margin: 14px 0 20px;
     }
 
-    .hero-desc {
-      font-size: 1.05rem;
-      color: var(--accent);
-      max-width: 60ch;
-      margin-bottom: 28px;
-      line-height: 1.7;
+    .hero-statement {
+      font-size: 0.96rem;
+      color: var(--fg-mid);
+      max-width: 62ch;
+      line-height: 1.65;
     }
 
-    .hero-actions {
+    .hero-statement strong {
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    .action-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 36px;
+      gap: 0;
+      border: 1px solid var(--line-hard);
+      width: fit-content;
     }
 
-    .btn {
+    .n-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 11px 18px;
-      font-family: var(--font-mono);
+      font-family: var(--mono);
       font-size: 0.76rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-elevated);
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .btn:hover {
-      border-color: var(--text);
-      background: #20201d;
-    }
-
-    .btn-primary {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
       font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-right: 1px solid var(--line-hard);
+      background: transparent;
+      color: var(--fg);
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
     }
 
-    .btn-primary:hover {
-      background: #d5d0c7;
-      border-color: #d5d0c7;
+    .n-btn:last-child {
+      border-right: none;
+    }
+
+    .n-btn:hover, .n-btn.solid {
+      background: var(--fg);
       color: var(--bg);
     }
 
-    .hero-meta-grid {
+    .n-btn.solid:hover {
+      background: var(--signal);
+      color: var(--fg);
+      border-color: var(--signal);
+    }
+
+    .index-matrix {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      gap: 14px 24px;
     }
 
-    .meta-item span {
+    .idx-cell span {
       display: block;
-      font-family: var(--font-mono);
       font-size: 0.68rem;
-      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--text-dim);
-      margin-bottom: 4px;
+      letter-spacing: 0.1em;
+      color: var(--fg-dim);
+      margin-bottom: 3px;
     }
 
-    .meta-item strong {
-      font-size: 0.88rem;
+    .idx-cell strong {
+      font-size: 0.84rem;
       font-weight: 500;
-      color: var(--text);
+      color: var(--fg);
     }
 
-    .hero-visual-frame {
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-panel);
+    }
+
+    .hero-frame {
       position: relative;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-card);
-      padding: 12px;
+      flex: 1;
+      min-height: 360px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
     }
 
-    .hero-visual-frame img {
+    .hero-frame img {
       width: 100%;
-      aspect-ratio: 4 / 3;
+      height: 100%;
       object-fit: cover;
-      filter: contrast(1.04) saturate(0.92);
+      display: block;
+      filter: contrast(1.06) saturate(0.92);
     }
 
-    .frame-caption {
+    .frame-overlay-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(7, 7, 7, 0.88);
+      border: 1px solid var(--fg);
+      padding: 4px 9px;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .hero-caption-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.06em;
+      padding: 11px 16px;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: var(--fg-dim);
     }
 
-    /* Sections */
-    section {
-      padding: 72px 0;
-      border-bottom: 1px solid var(--border);
+    /* SECTION HEADERS (BRUTALIST / NTS INDEX) */
+    .sec-band {
+      border-bottom: 1px solid var(--line-hard);
     }
 
-    .section-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-      margin-bottom: 36px;
+    .sec-header {
+      display: grid;
+      grid-template-columns: 180px 1fr auto;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-panel);
     }
 
-    .section-index {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      margin-bottom: 8px;
-    }
-
-    h2 {
-      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+    .sec-num {
+      padding: 16px 20px;
+      border-right: 1px solid var(--line);
+      font-size: 0.76rem;
       font-weight: 600;
-      letter-spacing: 0.03em;
-      line-height: 1.18;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--signal);
     }
 
-    /* Video Player & Stills */
-    .video-embed-wrap {
-      border: 1px solid var(--border-strong);
-      background: #050505;
-      margin-bottom: 12px;
+    .sec-title-wrap {
+      padding: 14px 22px;
+    }
+
+    .sec-title-wrap h2 {
+      font-family: var(--display);
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .sec-ext {
+      padding: 14px 20px;
+      border-left: 1px solid var(--line);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .sec-ext:hover {
+      background: var(--fg);
+      color: var(--bg);
+    }
+
+    /* VIDEO / ARCHIVE CHANNEL */
+    .channel-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .player-col {
+      padding: 22px;
+      border-right: 1px solid var(--line);
     }
 
     .ratio-16-9 {
       position: relative;
       width: 100%;
-      padding-top: 56.25%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border: 1px solid var(--line-hard);
     }
 
     .ratio-16-9 iframe {
@@ -348,703 +406,764 @@
       border: 0;
     }
 
-    .embed-bar {
+    .player-meta {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 12px;
-      font-family: var(--font-mono);
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
       font-size: 0.7rem;
+      color: var(--fg-dim);
+      text-transform: uppercase;
       letter-spacing: 0.08em;
+    }
+
+    .tracklist-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tracklist-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 40px;
+      color: var(--fg-dim);
+      background: var(--bg-panel);
     }
 
-    .two-col {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 32px;
-      align-items: start;
-    }
-
-    .card {
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      padding: 28px;
-    }
-
-    .card-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      margin-bottom: 8px;
-    }
-
-    .card h3 {
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-
-    .card p {
-      color: var(--accent);
-      font-size: 0.95rem;
-      margin-bottom: 16px;
-      line-height: 1.68;
-    }
-
-    .work-list {
+    .archive-rows {
       list-style: none;
     }
 
-    .work-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
+    .archive-rows li {
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.12s;
     }
 
-    .work-list li:last-child {
-      border-bottom: none;
+    .archive-rows li:hover {
+      background: var(--bg-hover);
     }
 
-    .work-title {
-      font-weight: 500;
-      color: var(--text);
-      font-size: 0.95rem;
+    .row-idx {
+      font-size: 0.72rem;
+      color: var(--fg-dim);
     }
 
-    .work-sub {
+    .row-main strong {
       display: block;
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      font-family: var(--display);
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--fg);
     }
 
-    .work-tag {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
+    .row-main span {
+      font-size: 0.75rem;
+      color: var(--fg-dim);
+    }
+
+    .badge-box {
+      font-size: 0.66rem;
+      padding: 3px 7px;
+      border: 1px solid var(--line-hard);
       text-transform: uppercase;
-      color: var(--text-dim);
+      letter-spacing: 0.08em;
       white-space: nowrap;
     }
 
-    /* Visual Archive Gallery */
-    .visual-strip {
-      margin-top: 40px;
+    .visual-note {
+      padding: 18px;
+      background: var(--bg-panel);
+      font-size: 0.84rem;
+      color: var(--fg-mid);
     }
 
-    .visual-strip-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .photo-grid {
+    /* CONTACT SHEET (NTS / FILM LAB GRID) */
+    .contact-sheet {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .photo-card {
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      padding: 10px;
+    .sheet-cell {
+      border-right: 1px solid var(--line);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .photo-card img {
+    .sheet-cell:last-child {
+      border-right: none;
+    }
+
+    .sheet-cell img {
       width: 100%;
       aspect-ratio: 16 / 10;
       object-fit: cover;
-      filter: contrast(1.03);
+      border: 1px solid var(--line);
+      display: block;
+      filter: contrast(1.05);
     }
 
-    .photo-meta {
-      padding-top: 9px;
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-muted);
+    .sheet-meta {
       display: flex;
       justify-content: space-between;
-      gap: 8px;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fg-dim);
     }
 
-    /* Music Section */
-    .music-layout {
+    /* AUDIO & CATALOG SECTION */
+    .audio-grid {
       display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 32px;
-      align-items: start;
+      grid-template-columns: 1fr 1fr;
     }
 
-    .spotify-wrap {
-      border: 1px solid var(--border-strong);
-      background: #121212;
-      overflow: hidden;
-      margin-bottom: 20px;
-    }
-
-    .pill-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .pill {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 6px 11px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--accent);
-    }
-
-    .studio-feature {
-      margin-top: 24px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      padding: 10px;
-    }
-
-    .studio-feature img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-    }
-
-    /* Live Show & Technical Rider */
-    .live-top-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 32px;
-      margin-bottom: 32px;
-      align-items: stretch;
-    }
-
-    .live-photo-box {
-      border: 1px solid var(--border-strong);
-      background: var(--bg-card);
-      padding: 10px;
+    .audio-left {
+      padding: 22px;
+      border-right: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .live-photo-box img {
-      width: 100%;
-      height: 100%;
-      min-height: 260px;
-      object-fit: cover;
-    }
-
-    .rider-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
       gap: 20px;
     }
 
-    .rider-card {
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      padding: 24px;
+    .spotify-box {
+      border: 1px solid var(--line-hard);
+      background: #121212;
     }
 
-    .rider-head {
+    .tag-cloud {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
-    .rider-head h4 {
-      font-size: 1rem;
+    .micro-tag {
+      font-size: 0.72rem;
+      padding: 5px 9px;
+      border: 1px solid var(--line);
+      background: var(--bg-panel);
+      color: var(--fg-mid);
+    }
+
+    .audio-right {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spec-block {
+      padding: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .spec-block:last-child {
+      border-bottom: none;
+    }
+
+    .mini-kicker {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--signal);
+      margin-bottom: 8px;
       font-weight: 600;
     }
 
-    .rider-spec {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
+    .spec-block h3 {
+      font-family: var(--display);
+      font-size: 1.25rem;
       text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .rider-card ul {
-      padding-left: 18px;
-      color: var(--accent);
-      font-size: 0.9rem;
-    }
-
-    .rider-card li {
-      margin-bottom: 8px;
-    }
-
-    /* Bio & Credits */
-    .bio-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
-    }
-
-    .cred-block {
-      margin-bottom: 22px;
-    }
-
-    .cred-block h4 {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
       margin-bottom: 10px;
     }
 
-    .cred-block ul {
-      padding-left: 18px;
-      font-size: 0.92rem;
-      color: var(--accent);
+    .spec-block p {
+      color: var(--fg-mid);
+      font-size: 0.88rem;
     }
 
-    .cred-block li {
-      margin-bottom: 8px;
-    }
-
-    .collab-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .collab-box {
-      border: 1px solid var(--border);
+    .inline-photo {
+      margin-top: 14px;
+      border: 1px solid var(--line);
+      padding: 8px;
       background: var(--bg);
-      padding: 14px;
     }
 
-    .collab-box strong {
+    .inline-photo img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
       display: block;
+    }
+
+    /* LIVE SHOW & EXPANDED CINEMA */
+    .live-top {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .live-concept {
+      padding: 24px;
+      border-right: 1px solid var(--line);
+    }
+
+    .live-concept p {
+      color: var(--fg-mid);
       font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .live-modes {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--bg-panel);
+    }
+
+    .mode-item {
+      border-left: 2px solid var(--fg);
+      padding-left: 14px;
+    }
+
+    .mode-item strong {
+      display: block;
+      font-family: var(--display);
+      font-size: 1.02rem;
+      text-transform: uppercase;
       margin-bottom: 4px;
     }
 
-    .collab-box span {
-      font-size: 0.78rem;
-      color: var(--text-muted);
+    .mode-item span {
+      font-size: 0.84rem;
+      color: var(--fg-mid);
     }
 
-    /* EPK */
-    .epk-grid {
+    .rider-matrix {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-bottom: 36px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
-    .epk-card {
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
+    .rider-col {
+      padding: 20px;
+      border-right: 1px solid var(--line);
+    }
+
+    .rider-col:last-child {
+      border-right: none;
+    }
+
+    .rider-col h4 {
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--fg);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .rider-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.82rem;
+      color: var(--fg-mid);
+    }
+
+    .rider-col li::before {
+      content: "— ";
+      color: var(--fg-dim);
+    }
+
+    /* AUTHORSHIP / BIO */
+    .cv-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+
+    .cv-left {
       padding: 24px;
+      border-right: 1px solid var(--line);
+    }
+
+    .cv-left h3 {
+      font-family: var(--display);
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .cv-sub {
+      font-size: 0.75rem;
+      color: var(--fg-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+
+    .cv-left p {
+      color: var(--fg-mid);
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    .cv-list {
+      list-style: none;
+      margin-bottom: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .cv-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.84rem;
+      color: var(--fg-mid);
+    }
+
+    .cv-list li strong {
+      color: var(--fg);
+    }
+
+    .cv-right {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      background: var(--bg-panel);
+    }
+
+    .collab-table {
+      border: 1px solid var(--line);
+    }
+
+    .collab-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.82rem;
+    }
+
+    .collab-row:last-child {
+      border-bottom: none;
+    }
+
+    .emblem-box {
+      border: 1px solid var(--line);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--bg);
+    }
+
+    .emblem-box img {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 1px solid var(--fg);
+    }
+
+    /* EPK & PRESS DOSSIER */
+    .epk-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-bottom: 1px solid var(--line);
+    }
+
+    .epk-cell {
+      padding: 22px;
+      border-right: 1px solid var(--line);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 18px;
     }
 
-    .epk-meta {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 10px;
+    .epk-cell:last-child {
+      border-right: none;
     }
 
-    .epk-text {
-      font-size: 0.88rem;
-      color: var(--accent);
-      line-height: 1.65;
+    .epk-cell p {
+      font-size: 0.84rem;
+      color: var(--fg-mid);
+      line-height: 1.6;
     }
 
-    .links-grid {
+    .links-strip {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 
-    .ext-link {
+    .link-tile {
+      padding: 16px 14px;
+      border-right: 1px solid var(--line);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 15px 18px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-elevated);
-      font-size: 0.86rem;
+      transition: background 0.12s, color 0.12s;
     }
 
-    .ext-link:hover {
-      border-color: var(--text);
-      background: #1d1d1a;
+    .link-tile:last-child {
+      border-right: none;
     }
 
-    .ext-link small {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
+    .link-tile:hover {
+      background: var(--fg);
+      color: var(--bg);
     }
 
     footer {
-      padding: 40px 0 56px;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
-
-    .footer-inner {
+      padding: 24px 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .footer-brand {
-      display: flex;
-      align-items: center;
       gap: 12px;
-    }
-
-    .footer-brand img {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1px solid var(--border-strong);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fg-dim);
     }
 
     .toast {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: var(--text);
+      bottom: 18px;
+      right: 18px;
+      background: var(--fg);
       color: var(--bg);
-      font-family: var(--font-mono);
+      padding: 10px 16px;
       font-size: 0.75rem;
-      letter-spacing: 0.06em;
+      font-weight: 600;
       text-transform: uppercase;
-      padding: 11px 16px;
+      letter-spacing: 0.08em;
       opacity: 0;
-      transform: translateY(10px);
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 1000;
+      transition: opacity 0.15s;
+      z-index: 200;
     }
 
     .toast.show {
       opacity: 1;
-      transform: translateY(0);
     }
 
-    @media (max-width: 900px) {
-      nav.desktop-nav {
+    @media (max-width: 1024px) {
+      .hero-split, .channel-grid, .audio-grid, .live-top, .cv-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-left, .player-col, .audio-left, .live-concept, .cv-left {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+      .rider-matrix, .epk-matrix {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .rider-col:nth-child(2) {
+        border-right: none;
+      }
+      .rider-col:nth-child(1), .rider-col:nth-child(2) {
+        border-bottom: 1px solid var(--line);
+      }
+      .links-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .link-tile:nth-child(even) {
+        border-right: none;
+      }
+      .link-tile {
+        border-bottom: 1px solid var(--line);
+      }
+      .sec-header {
+        grid-template-columns: 1fr;
+      }
+      .sec-num, .sec-ext {
+        border: none;
+        border-bottom: 1px solid var(--line);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .b-nav {
         display: none;
       }
-      .hero-grid,
-      .two-col,
-      .music-layout,
-      .live-top-grid,
-      .bio-grid {
+      .contact-sheet, .rider-matrix, .epk-matrix, .index-matrix {
         grid-template-columns: 1fr;
       }
-      .photo-grid,
-      .epk-grid,
-      .links-grid,
-      .rider-grid {
-        grid-template-columns: 1fr;
+      .sheet-cell, .rider-col, .epk-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
       }
     }
   </style>
 </head>
 <body>
+  <div id="toast" class="toast">COPIED TO CLIPBOARD</div>
 
-  <header>
-    <div class="container nav-inner">
-      <a href="#top" class="brand">
-        <img src="img/condor.png" alt="Condor Neck Emblem" class="brand-logo" />
-        <div class="brand-text">
-          <span class="brand-title">CONDOR NECK</span>
-          <span class="brand-sub" data-i18n="nav_sub">CÓRDOBA · ARGENTINA · LA CÚPULA MEDIALAB</span>
-        </div>
-      </a>
+  <!-- TOP BROADCAST BAR -->
+  <header class="broadcast-bar">
+    <a href="#top" class="b-brand">
+      <img src="img/condor.png" alt="Condor Neck" />
+      <span>CONDOR NECK</span>
+    </a>
 
-      <nav class="desktop-nav">
-        <a href="#videoclips" data-i18n="nav_videos">Videoclips</a>
-        <a href="#musica" data-i18n="nav_music">Música</a>
-        <a href="#liveshow" data-i18n="nav_live">Live Show</a>
-        <a href="#trayectoria" data-i18n="nav_bio">Trayectoria / Bio</a>
-        <a href="#epk" data-i18n="nav_epk">EPK</a>
-      </nav>
-
-      <div class="lang-switch" role="group" aria-label="Idioma / Language">
-        <button type="button" class="lang-btn active" id="btn-es" onclick="setLang('es')">ES</button>
-        <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+    <div class="b-status">
+      <div class="live-pill">
+        <span class="rec-dot"></span>
+        <span>CH.01 · CÓRDOBA / LA CÚPULA MEDIALAB</span>
       </div>
+
+      <nav class="b-nav">
+        <a href="#videoclips" data-i18n="nav_videos">01/VIDEOCLIPS</a>
+        <a href="#musica" data-i18n="nav_music">02/MÚSICA</a>
+        <a href="#liveshow" data-i18n="nav_live">03/LIVE SHOW</a>
+        <a href="#trayectoria" data-i18n="nav_bio">04/AUTORÍA</a>
+        <a href="#epk" data-i18n="nav_epk">05/EPK</a>
+      </nav>
+    </div>
+
+    <div class="b-controls">
+      <button class="lang-toggle active" id="btn-es" onclick="setLang('es')">ES</button>
+      <button class="lang-toggle" id="btn-en" onclick="setLang('en')">EN</button>
     </div>
   </header>
 
-  <main id="top">
+  <div class="shell" id="top">
     <!-- HERO -->
-    <section class="hero">
-      <div class="container hero-grid">
+    <section class="hero-split">
+      <div class="hero-left">
         <div>
-          <div class="kicker" data-i18n="hero_kicker">CÓRDOBA — ARGENTINA · LA CÚPULA GALERÍA MEDIALAB · SUDAMÉRICA ELECTRÓNICA</div>
+          <div class="kicker-row">
+            <span>CÓRDOBA, ARGENTINA · -31.4201° S, -64.1888° W</span>
+            <span>SUDAMÉRICA ELECTRÓNICA · ARCHIVO OFICIAL</span>
+          </div>
           <h1>CONDOR NECK</h1>
-          <p class="hero-desc" data-i18n="hero_desc">
-            Proyecto audiovisual, musical y performático desarrollado por <strong>Jorge Castro (Fisternni)</strong> en Córdoba, Argentina. Combina música electrónica, rock experimental, visuales generativos, montaje cinematográfico y procesos analógicos, integrando a <strong>Mathilda</strong> como presencia vocal rioplatense y visual que opera como avatar performático, alter ego expandido e interfaz poética entre lo humano, lo sintético y lo emocional.
+          <p class="hero-statement" data-i18n="hero_lead">
+            Proyecto audiovisual, musical y performático dirigido por <strong>Jorge Castro (Fisternni)</strong>. Articula música electrónica, rock experimental, videoclips en formato cinematográfico y mezcla analógica, integrando a <strong>Mathilda</strong> como presencia vocal rioplatense y visual que opera como avatar performático, alter ego expandido e interfaz poética entre lo humano y lo sintético.
           </p>
+        </div>
 
-          <div class="hero-actions">
-            <a href="#videoclips" class="btn btn-primary" data-i18n="cta_videos">Ver Videoclips ↓</a>
-            <a href="#liveshow" class="btn" data-i18n="cta_live">Live Show &amp; Rider</a>
-            <a href="#epk" class="btn" data-i18n="cta_epk">EPK / Dossier</a>
+        <div>
+          <div class="action-strip" style="margin-bottom:24px;">
+            <a href="#videoclips" class="n-btn solid" data-i18n="btn_watch">▶ VER VIDEOCLIPS</a>
+            <a href="#liveshow" class="n-btn" data-i18n="btn_live">RIDER &amp; CINE EXPANDIDO</a>
+            <a href="#epk" class="n-btn" data-i18n="btn_epk">DOSSIER / EPK</a>
           </div>
 
-          <div class="hero-meta-grid">
-            <div class="meta-item">
-              <span data-i18n="meta_1_label">Dirección, Composición &amp; Producción</span>
+          <div class="index-matrix">
+            <div class="idx-cell">
+              <span data-i18n="meta_1_k">DIRECCIÓN, COMPOSICIÓN &amp; PRODUCCIÓN</span>
               <strong>Jorge Castro (Fisternni)</strong>
             </div>
-            <div class="meta-item">
-              <span data-i18n="meta_2_label">Presencia Vocal &amp; Visual / Interfaz Poética</span>
-              <strong data-i18n="meta_2_val">Mathilda (Voz rioplatense &amp; avatar performático)</strong>
+            <div class="idx-cell">
+              <span data-i18n="meta_2_k">PRESENCIA VOCAL &amp; VISUAL</span>
+              <strong data-i18n="meta_2_v">Mathilda — Voz rioplatense &amp; interfaz poética</strong>
             </div>
-            <div class="meta-item">
-              <span data-i18n="meta_3_label">Ejes del Proyecto</span>
-              <strong data-i18n="meta_3_val">Videoclips · Música · Live Show &amp; Cine Expandido</strong>
+            <div class="idx-cell">
+              <span data-i18n="meta_3_k">FORMATOS ACTIVOS</span>
+              <strong data-i18n="meta_3_v">Videoclips 16:9 · Álbumes · Live Show &amp; Sala</strong>
             </div>
-            <div class="meta-item">
-              <span data-i18n="meta_4_label">Base &amp; Sello</span>
+            <div class="idx-cell">
+              <span data-i18n="meta_4_k">BASE &amp; SELLO</span>
               <strong>La Cúpula Galería MediaLab · Sudamérica Electrónica</strong>
             </div>
           </div>
         </div>
+      </div>
 
-        <figure class="hero-visual-frame">
-          <img src="img/studio-portrait.jpg" alt="Condor Neck — Estudio y presencia vocal/visual Mathilda" />
-          <figcaption class="frame-caption">
-            <span data-i18n="hero_fig_left">ESTUDIO LA CÚPULA · CÓRDOBA</span>
-            <span>ARCHIVE / 2K STILL</span>
-          </figcaption>
-        </figure>
+      <div class="hero-right">
+        <div class="hero-frame">
+          <span class="frame-overlay-tag">ARCHIVE STILLS // STUDIO 01</span>
+          <img src="img/studio-portrait.jpg" alt="Condor Neck — Archivo de estudio La Cúpula MediaLab" />
+        </div>
+        <div class="hero-caption-bar">
+          <span>LA CÚPULA GALERÍA MEDIALAB · CÓRDOBA</span>
+          <span>16:9 / ANALOG &amp; AI</span>
+        </div>
       </div>
     </section>
 
     <!-- 01 VIDEOCLIPS -->
-    <section id="videoclips">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-index" data-i18n="sec1_idx">01 / IMAGEN EN MOVIMIENTO</div>
-            <h2 data-i18n="sec1_title">Videoclips &amp; Archivo Audiovisual</h2>
-          </div>
-          <a href="https://youtube.com/playlist?list=PLpGgTuHeqBO16wEqHwSxdGQtyV2w4tYFV&si=qWNLsY1F5VWDshqq" target="_blank" rel="noopener" class="btn" data-i18n="sec1_btn">Abrir playlist completa en YouTube (La Cúpula) ↗</a>
+    <section class="sec-band" id="videoclips">
+      <div class="sec-header">
+        <div class="sec-num" data-i18n="sec1_idx">01 // IMAGEN</div>
+        <div class="sec-title-wrap">
+          <h2 data-i18n="sec1_title">Videoclips &amp; Archivo Audiovisual</h2>
         </div>
+        <a href="https://youtube.com/playlist?list=PLpGgTuHeqBO16wEqHwSxdGQtyV2w4tYFV&si=qWNLsY1F5VWDshqq" target="_blank" rel="noopener" class="sec-ext" data-i18n="sec1_yt">
+          YOUTUBE PLAYLIST ↗
+        </a>
+      </div>
 
-        <div class="video-embed-wrap">
+      <div class="channel-grid">
+        <div class="player-col">
           <div class="ratio-16-9">
             <iframe
               src="https://www.youtube.com/embed/videoseries?list=PLpGgTuHeqBO16wEqHwSxdGQtyV2w4tYFV"
               title="Condor Neck — Playlist Oficial de Videoclips"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen>
             </iframe>
           </div>
-        </div>
-        <div class="embed-bar">
-          <span data-i18n="sec1_bar_l">PLAYLIST OFICIAL DE VIDEOCLIPS · ORDENADA DESDE EL ÚLTIMO VIDEO SUBIDO</span>
-          <span data-i18n="sec1_bar_r">FORMATO CINEMATOGRÁFICO 16:9 · GRANO FÍLMICO Y ALTO CONTRASTE</span>
+          <div class="player-meta">
+            <span data-i18n="sec1_cap1">PLAYLIST OFICIAL · ORDENADA DESDE EL ÚLTIMO VIDEO SUBIDO</span>
+            <span data-i18n="sec1_cap2">16:9 CINEMATOGRÁFICO · GRANO FÍLMICO</span>
+          </div>
         </div>
 
-        <div class="two-col">
-          <div class="card">
-            <div class="card-kicker">YOUTUBE / LA CÚPULA</div>
-            <h3 data-i18n="sec1_list_title">Videoclips &amp; Piezas Seleccionadas</h3>
-            <ul class="work-list">
+        <div class="tracklist-col">
+          <div>
+            <div class="tracklist-head" data-i18n="sec1_list_title">ÍNDICE DE PIEZAS &amp; VIDEOCLIPS</div>
+            <ul class="archive-rows">
               <li>
-                <div>
-                  <span class="work-title">Nos vamos a la mierda</span>
-                  <span class="work-sub" data-i18n="vid_1_sub">Videoclip oficial</span>
+                <span class="row-idx">01</span>
+                <div class="row-main">
+                  <strong>Nos vamos a la mierda</strong>
+                  <span data-i18n="v_1">Videoclip oficial</span>
                 </div>
-                <span class="work-tag">VIDEOCLIP</span>
+                <span class="badge-box">16:9</span>
               </li>
               <li>
-                <div>
-                  <span class="work-title">Cómo controlar a Mathilda</span>
-                  <span class="work-sub" data-i18n="vid_2_sub">Videoclip / Pieza conceptual</span>
+                <span class="row-idx">02</span>
+                <div class="row-main">
+                  <strong>Cómo controlar a Mathilda</strong>
+                  <span data-i18n="v_2">Videoclip / Pieza conceptual</span>
                 </div>
-                <span class="work-tag">VIDEOCLIP</span>
+                <span class="badge-box">16:9</span>
               </li>
               <li>
-                <div>
-                  <span class="work-title">Natural · Muñequita de Torta · Caminando</span>
-                  <span class="work-sub" data-i18n="vid_3_sub">Serie de videoclips estrenados</span>
+                <span class="row-idx">03</span>
+                <div class="row-main">
+                  <strong>Natural · Muñequita de Torta · Caminando</strong>
+                  <span data-i18n="v_3">Serie de videoclips estrenados</span>
                 </div>
-                <span class="work-tag">VIDEOCLIPS</span>
+                <span class="badge-box">SERIES</span>
               </li>
               <li>
-                <div>
-                  <span class="work-title">Veterano · Information</span>
-                  <span class="work-sub" data-i18n="vid_4_sub">Videoclips experimentales</span>
+                <span class="row-idx">04</span>
+                <div class="row-main">
+                  <strong>Veterano · Information</strong>
+                  <span data-i18n="v_4">Videoclips experimentales</span>
                 </div>
-                <span class="work-tag">VIDEOCLIPS</span>
+                <span class="badge-box">ARCHIVE</span>
               </li>
               <li>
-                <div>
-                  <span class="work-title" data-i18n="vid_5_title">Cortos &amp; Ensayos Visuales en YouTube</span>
-                  <span class="work-sub" data-i18n="vid_5_sub">Piezas breves, capítulos como La Pecera y material audiovisual expandido</span>
+                <span class="row-idx">05</span>
+                <div class="row-main">
+                  <strong data-i18n="v_5_t">Cortos &amp; Ensayos en YouTube</strong>
+                  <span data-i18n="v_5_d">Capítulos como La Pecera y piezas expandidas</span>
                 </div>
-                <a href="https://youtube.com/playlist?list=PLpGgTuHeqBO16wEqHwSxdGQtyV2w4tYFV&si=qWNLsY1F5VWDshqq" target="_blank" rel="noopener" class="work-tag">VER ↗</a>
+                <a href="https://youtube.com/playlist?list=PLpGgTuHeqBO16wEqHwSxdGQtyV2w4tYFV&si=qWNLsY1F5VWDshqq" target="_blank" rel="noopener" class="badge-box">VER ↗</a>
               </li>
             </ul>
           </div>
 
-          <div class="card">
-            <div class="card-kicker" data-i18n="sec1_lang_k">LENGUAJE VISUAL</div>
-            <h3 data-i18n="sec1_lang_t">Montaje cinematográfico, vacío y contraste</h3>
-            <p data-i18n="sec1_lang_p1">
-              Los videoclips de Condor Neck funcionan como piezas autónomas de cine experimental y como núcleo visual de su puesta en vivo. La imagen trabaja sobre contrastes extremos, superficies sintéticas, siluetas, reflejos y una fuerte economía formal, evitando el brillo plástico digital en favor de la textura fílmica y la atmósfera física.
-            </p>
-            <p data-i18n="sec1_lang_p2">
-              Cada pieza articula dirección autoral, generación visual híbrida y edición rítmica en estrecho diálogo con la voz sintética rioplatense de Mathilda y la instrumentación eléctrica y electrónica.
-            </p>
-            <a href="#liveshow" class="btn" data-i18n="sec1_lang_btn">Ver proyección hacia Live Show &amp; Sala ↓</a>
+          <div class="visual-note" data-i18n="sec1_lang_p">
+            Montaje cinematográfico sobre contrastes extremos, siluetas, reflejos y economía formal: piezas autónomas de cine experimental que funcionan a la vez como núcleo visual de la puesta en vivo.
           </div>
         </div>
+      </div>
 
-        <!-- Photo Archive Strip -->
-        <div class="visual-strip">
-          <div class="visual-strip-header">
-            <span data-i18n="gallery_title">ARCHIVO VISUAL · FOTOGRAMAS &amp; ESCENA DE ESTUDIO</span>
-            <span>CONDOR NECK / 2K</span>
+      <!-- CONTACT SHEET -->
+      <div class="contact-sheet">
+        <div class="sheet-cell">
+          <img src="img/industrial-corridor.jpg" alt="Frame 01 — Arquitectura & Contraste" />
+          <div class="sheet-meta">
+            <span>FRAME 01 // ARQUITECTURA &amp; CONTRASTE</span>
+            <span>RAW STILL</span>
           </div>
-          <div class="photo-grid">
-            <figure class="photo-card">
-              <img src="img/industrial-corridor.jpg" alt="Condor Neck — Escena arquitectónica e industrial" />
-              <figcaption class="photo-meta">
-                <span data-i18n="ph_1">ARQUITECTURA / CONTRASTE</span>
-                <span>STILL 01</span>
-              </figcaption>
-            </figure>
-            <figure class="photo-card">
-              <img src="img/vocal-drums.jpg" alt="Condor Neck — Voz y batería en estudio" />
-              <figcaption class="photo-meta">
-                <span data-i18n="ph_2">VOZ &amp; BATERÍA EN VIVO</span>
-                <span>STILL 02</span>
-              </figcaption>
-            </figure>
-            <figure class="photo-card">
-              <img src="img/session-rhodes.jpg" alt="Condor Neck — Rhodes, máquinas y sesión" />
-              <figcaption class="photo-meta">
-                <span data-i18n="ph_3">SESIÓN ANALÓGICA / RHODES</span>
-                <span>STILL 03</span>
-              </figcaption>
-            </figure>
+        </div>
+        <div class="sheet-cell">
+          <img src="img/vocal-drums.jpg" alt="Frame 02 — Performance Vocal & Batería" />
+          <div class="sheet-meta">
+            <span>FRAME 02 // PERFORMANCE &amp; RITMO</span>
+            <span>ESTUDIO</span>
+          </div>
+        </div>
+        <div class="sheet-cell">
+          <img src="img/overhead-live.jpg" alt="Frame 03 — Protocolo de Control en Vivo" />
+          <div class="sheet-meta">
+            <span>FRAME 03 // PROTOCOLO DE CONTROL</span>
+            <span>LIVE RIG</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 02 MUSICA -->
-    <section id="musica">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-index" data-i18n="sec2_idx">02 / ARCHIVO SONORO</div>
-            <h2 data-i18n="sec2_title">Música, Catálogo &amp; Producción Analógica</h2>
+    <!-- 02 MÚSICA -->
+    <section class="sec-band" id="musica">
+      <div class="sec-header">
+        <div class="sec-num" data-i18n="sec2_idx">02 // SONIDO</div>
+        <div class="sec-title-wrap">
+          <h2 data-i18n="sec2_title">Música, Catálogo &amp; Producción Analógica</h2>
+        </div>
+        <div style="display:flex;">
+          <a href="https://open.spotify.com/intl-es/artist/1i9Kyq0eHjEQvJOSFtc1Ex?si=F6kWD1XfSoqEBSMBwJPVhQ" target="_blank" rel="noopener" class="sec-ext">SPOTIFY ↗</a>
+          <a href="https://sudamericaelectronica.bandcamp.com/" target="_blank" rel="noopener" class="sec-ext">BANDCAMP ↗</a>
+        </div>
+      </div>
+
+      <div class="audio-grid">
+        <div class="audio-left">
+          <div class="spotify-box">
+            <iframe
+              src="https://open.spotify.com/embed/playlist/0A0AGCBAaAFuIqujBLdxY5?utm_source=generator&theme=0"
+              width="100%"
+              height="352"
+              frameborder="0"
+              allowfullscreen=""
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy">
+            </iframe>
           </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <a href="https://open.spotify.com/intl-es/artist/1i9Kyq0eHjEQvJOSFtc1Ex?si=F6kWD1XfSoqEBSMBwJPVhQ" target="_blank" rel="noopener" class="btn">Spotify ↗</a>
-            <a href="https://sudamericaelectronica.bandcamp.com/" target="_blank" rel="noopener" class="btn">Bandcamp (Sudamérica Electrónica) ↗</a>
+
+          <div>
+            <div class="mini-kicker" data-i18n="sec2_cat_t">CATÁLOGO SELECCIONADO · SUDAMÉRICA ELECTRÓNICA</div>
+            <div class="tag-cloud">
+              <span class="micro-tag">Melody Parado (Álbum)</span>
+              <span class="micro-tag">Luna llena</span>
+              <span class="micro-tag">Outside Rooms</span>
+              <span class="micro-tag">Muñequita de Torta</span>
+              <span class="micro-tag">Mundo Feliz (Remixes)</span>
+              <span class="micro-tag">Nos vemos ahí</span>
+              <span class="micro-tag">Vine a romper el vidrio</span>
+              <span class="micro-tag">Intro Funk Granular</span>
+            </div>
           </div>
         </div>
 
-        <div class="music-layout">
-          <div>
-            <div class="spotify-wrap">
-              <iframe
-                style="border-radius:0"
-                src="https://open.spotify.com/embed/playlist/0A0AGCBAaAFuIqujBLdxY5?utm_source=generator&theme=0"
-                width="100%"
-                height="380"
-                frameborder="0"
-                allowfullscreen=""
-                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                loading="lazy"
-                title="Condor Neck — Playlist Oficial Spotify">
-              </iframe>
-            </div>
-
-            <figure class="studio-feature">
-              <img src="img/rehearsal-machines.jpg" alt="Condor Neck — Ensayo con equipamiento analógico y vintage" />
-              <figcaption class="frame-caption">
-                <span data-i18n="studio_fig">LABORATORIO SONORO · HARDWARE &amp; CINTA</span>
-                <span>CÓRDOBA</span>
-              </figcaption>
-            </figure>
+        <div class="audio-right">
+          <div class="spec-block">
+            <div class="mini-kicker" data-i18n="sec2_dev_lbl">EN DESARROLLO · PRÓXIMO ÁLBUM</div>
+            <h3 data-i18n="sec2_dev_t">Nuevo Álbum de Rock Microtonal Experimental</h3>
+            <p data-i18n="sec2_dev_p">
+              Investigación sobre sistemas de afinación no temperados, guitarras saturadas, densidad rítmica y voz sintética rioplatense, profundizando el cruce visceral entre rock experimental, noise y electrónica cruda.
+            </p>
           </div>
 
-          <div style="display:flex; flex-direction:column; gap:24px;">
-            <div class="card">
-              <div class="card-kicker" data-i18n="sec2_dev_k">EN DESARROLLO · PRÓXIMO ÁLBUM</div>
-              <h3 data-i18n="sec2_dev_t">Nuevo Álbum de Rock Microtonal Experimental</h3>
-              <p data-i18n="sec2_dev_p">
-                Investigación sobre sistemas de afinación no temperados, guitarras saturadas, densidad rítmica y voz sintética rioplatense, profundizando el cruce visceral entre rock experimental, noise y electrónica cruda.
-              </p>
-            </div>
-
-            <div class="card">
-              <div class="card-kicker">SUDAMÉRICA ELECTRÓNICA</div>
-              <h3 data-i18n="sec2_cat_t">Discografía &amp; Catálogo Publicado</h3>
-              <p data-i18n="sec2_cat_p">
-                Con el álbum <strong>Melody Parado</strong> y decenas de piezas publicadas a través de <strong>Sudamérica Electrónica</strong>, el catálogo reúne electrónica densa, drum and bass crudo, downtempo y guitarras sin filtros:
-              </p>
-              <div class="pill-list">
-                <span class="pill">Melody Parado (Álbum)</span>
-                <span class="pill">Luna llena</span>
-                <span class="pill">Outside Rooms</span>
-                <span class="pill">Muñequita de Torta</span>
-                <span class="pill">Mundo Feliz (Remixes)</span>
-                <span class="pill">Nos vemos ahí</span>
-                <span class="pill">Vine a romper el vidrio</span>
-                <span class="pill">Intro Funk Granular</span>
-              </div>
-            </div>
-
-            <div class="card">
-              <div class="card-kicker" data-i18n="sec2_proc_k">FLUJO DE PRODUCCIÓN</div>
-              <h3 data-i18n="sec2_proc_t">Proceso Híbrido &amp; Trabajo Sonoro Analógico</h3>
-              <p data-i18n="sec2_proc_p">
-                La producción articula composición humana, herramientas de inteligencia artificial y procesamiento digital (<strong>Ableton Live</strong>, DSP Mantra, Neural DSP) con mezcla física en consola analógica <strong>Behringer de 48 canales</strong> y cinta abierta, trabajando con stems secos y textura real en lugar de reverberación artificial.
-              </p>
+          <div class="spec-block">
+            <div class="mini-kicker">HYBRID ANALOG CHAIN</div>
+            <h3 data-i18n="sec2_wf_t">Proceso Híbrido &amp; Trabajo Sonoro Analógico</h3>
+            <p data-i18n="sec2_wf_p">
+              Articula composición humana, herramientas de IA y procesamiento digital (<strong>Ableton Live</strong>, DSP Mantra, Neural DSP) con mezcla física en consola analógica <strong>Behringer de 48 canales</strong> y cinta abierta, trabajando con stems secos y textura real.
+            </p>
+            <div class="inline-photo">
+              <img src="img/session-rhodes.jpg" alt="Sesión de grabación con Rhodes y batería en La Cúpula" />
             </div>
           </div>
         </div>
@@ -1052,174 +1171,144 @@
     </section>
 
     <!-- 03 LIVE SHOW -->
-    <section id="liveshow">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-index" data-i18n="sec3_idx">03 / ESCENA, SALA &amp; DISPOSITIVO</div>
-            <h2 data-i18n="sec3_title">Live Show &amp; Cine Expandido — Propuesta Técnica</h2>
-          </div>
-          <span class="kicker" style="margin:0;" data-i18n="sec3_badge">FORMATO CINEMATOGRÁFICO 16:9 · GRAN ESCALA</span>
+    <section class="sec-band" id="liveshow">
+      <div class="sec-header">
+        <div class="sec-num" data-i18n="sec3_idx">03 // ESCENA &amp; SALA</div>
+        <div class="sec-title-wrap">
+          <h2 data-i18n="sec3_title">Live Show &amp; Cine Expandido — Propuesta Técnica</h2>
+        </div>
+        <span class="sec-ext" style="pointer-events:none;" data-i18n="sec3_badge">16:9 GRAN FORMATO</span>
+      </div>
+
+      <div class="live-top">
+        <div class="live-concept">
+          <div class="mini-kicker" data-i18n="sec3_c_lbl">CONCEPTO ESCÉNICO E INSTALACIÓN AUDIOVISUAL</div>
+          <p data-i18n="sec3_c_p1">
+            A partir de su cuerpo de videoclips, Condor Neck proyecta su universo hacia el formato de <strong>Live Show</strong>, cine expandido e instalación audiovisual. Los trabajos visuales son concebidos específicamente para pantalla de gran formato, proponiendo una experiencia inmersiva donde imagen en movimiento, sonido y espacio arquitectónico operan como una misma unidad atmosférica.
+          </p>
+          <p data-i18n="sec3_c_p2">
+            La puesta escénica y expositiva trabaja sobre contrastes extremos, siluetas, reflejos y una economía formal rigurosa donde el vacío y la luz estructuran la escena, con <strong>Mathilda</strong> como presencia vocal y visual que articula la dimensión performática entre lo humano y lo sintético.
+          </p>
         </div>
 
-        <div class="live-top-grid">
-          <div class="card">
-            <div class="card-kicker" data-i18n="sec3_con_k">CONCEPTO ESCÉNICO E INSTALACIÓN AUDIOVISUAL</div>
-            <h3 data-i18n="sec3_con_t">De los videoclips al espacio inmersivo</h3>
-            <p data-i18n="sec3_con_p1">
-              A partir de su cuerpo de videoclips, Condor Neck proyecta su universo hacia el formato de <strong>Live Show</strong>, cine expandido e instalación audiovisual. Los trabajos visuales son concebidos específicamente para pantalla de gran formato, proponiendo una experiencia inmersiva donde imagen en movimiento, sonido y espacio arquitectónico operan como una misma unidad atmosférica.
-            </p>
-            <p data-i18n="sec3_con_p2">
-              La puesta escénica y expositiva trabaja sobre contrastes extremos, siluetas, reflejos y una economía formal rigurosa donde el vacío y la luz estructuran la escena, con <strong>Mathilda</strong> como presencia vocal y visual que articula la dimensión performática entre lo humano y lo sintético.
-            </p>
-            <ul class="work-list" style="margin-top:12px;">
-              <li>
-                <div>
-                  <span class="work-title" data-i18n="mod_1_t">1. Live Show Audiovisual</span>
-                  <span class="work-sub" data-i18n="mod_1_s">Set en vivo de música electrónica, rock experimental y visuales cinematográficos sincronizados en gran formato.</span>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <span class="work-title" data-i18n="mod_2_t">2. Instalación / Sala de Cine Expandido</span>
-                  <span class="work-sub" data-i18n="mod_2_s">Presentación continua y autónoma en sala independiente oscurecida (formato exhibido en Bancor y espacios de arte medial).</span>
-                </div>
-              </li>
-            </ul>
+        <div class="live-modes">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="mini-kicker" data-i18n="sec3_mod_lbl">MODALIDADES DE PRESENTACIÓN</div>
+            <div class="mode-item">
+              <strong data-i18n="sec3_m1_t">01. Live Show Audiovisual</strong>
+              <span data-i18n="sec3_m1_d">Set en vivo de música electrónica, rock experimental y visuales cinematográficos sincronizados en gran formato.</span>
+            </div>
+            <div class="mode-item">
+              <strong data-i18n="sec3_m2_t">02. Instalación / Sala de Cine Expandido</strong>
+              <span data-i18n="sec3_m2_d">Presentación continua y autónoma en sala independiente oscurecida (formato exhibido en Bancor y espacios de arte medial).</span>
+            </div>
           </div>
 
-          <figure class="live-photo-box">
-            <img src="img/overhead-live.jpg" alt="Condor Neck — Vista cenital de controladores y sistema en vivo" />
-            <figcaption class="frame-caption">
-              <span data-i18n="live_fig">DISPOSITIVO DE CONTROL &amp; PERFORMANCE</span>
-              <span>LIVE RIG</span>
-            </figcaption>
-          </figure>
+          <div class="inline-photo" style="margin-top:0;">
+            <img src="img/rehearsal-machines.jpg" alt="Ensayo con sintetizadores, Rhodes y máquinas" />
+          </div>
+        </div>
+      </div>
+
+      <div class="rider-matrix">
+        <div class="rider-col">
+          <h4>01 · DISPOSITIVO VISUAL</h4>
+          <ul>
+            <li data-i18n="r1_1">Pantalla LED de gran formato ocupando la mayor superficie posible de la pared principal.</li>
+            <li data-i18n="r1_2">Alta definición priorizando contraste, negros profundos y detalle en bajo nivel lumínico.</li>
+            <li data-i18n="r1_3">Loop continuo de 4 a 5 piezas en formato cinematográfico 16:9 (en instalación).</li>
+            <li data-i18n="r1_4">Reproducción autónoma durante todo el período expositivo o sincronización en vivo.</li>
+          </ul>
         </div>
 
-        <div class="rider-grid">
-          <div class="rider-card">
-            <div class="rider-head">
-              <h4 data-i18n="r1_t">01 · Dispositivo Visual</h4>
-              <span class="rider-spec">16:9 HD / LED</span>
-            </div>
-            <ul>
-              <li data-i18n="r1_1">Pantalla LED de gran formato ocupando la mayor superficie posible de la pared principal de la sala o escenario.</li>
-              <li data-i18n="r1_2">Resolución de alta definición, priorizando contraste, negros profundos y reproducción fiel de detalle en visuales de bajo nivel lumínico.</li>
-              <li data-i18n="r1_3">Reproducción continua en loop de 4 a 5 piezas audiovisuales en formato cinematográfico 16:9 (en modalidad instalación).</li>
-              <li data-i18n="r1_4">Sistema autónomo de reproducción durante todo el período expositivo o sincronización en vivo.</li>
-            </ul>
-          </div>
+        <div class="rider-col">
+          <h4>02 · DISPOSITIVO ESPACIAL</h4>
+          <ul>
+            <li data-i18n="r2_1">Sala oscurecida o con control lumínico parcial para preservar negros en pantalla.</li>
+            <li data-i18n="r2_2">Iluminación mínima y sectorizada, sin contaminación lumínica sobre el LED.</li>
+            <li data-i18n="r2_3">Bancos o asientos en la pared opuesta para permanencia y escucha prolongada.</li>
+            <li data-i18n="r2_4">Entorno contemplativo de cine expandido y escucha inmersiva.</li>
+          </ul>
+        </div>
 
-          <div class="rider-card">
-            <div class="rider-head">
-              <h4 data-i18n="r2_t">02 · Dispositivo Espacial</h4>
-              <span class="rider-spec" data-i18n="r2_s">SALA OSCURECIDA</span>
-            </div>
-            <ul>
-              <li data-i18n="r2_1">Sala oscurecida o con control lumínico parcial para preservar la profundidad de los negros en pantalla.</li>
-              <li data-i18n="r2_2">Iluminación mínima y sectorizada, evitando cualquier contaminación lumínica directa sobre la superficie de proyección o LED.</li>
-              <li data-i18n="r2_3">Incorporación de bancos o asientos sobre la pared opuesta para permitir permanencia y escucha prolongada.</li>
-              <li data-i18n="r2_4">Entorno contemplativo cercano al cine expandido y a la escucha inmersiva.</li>
-            </ul>
-          </div>
+        <div class="rider-col">
+          <h4>03 · SONIDO</h4>
+          <ul>
+            <li data-i18n="r3_1">Sistema estéreo con dos cajas profesionales de amplia respuesta en graves y agudos.</li>
+            <li data-i18n="r3_2">Volumen con presencia cinematográfica, calibrado para escucha envolvente.</li>
+            <li data-i18n="r3_3">Autonomía acústica respecto al resto del espacio en montajes de sala independiente.</li>
+          </ul>
+        </div>
 
-          <div class="rider-card">
-            <div class="rider-head">
-              <h4 data-i18n="r3_t">03 · Sonido</h4>
-              <span class="rider-spec">STEREO / FULL RANGE</span>
-            </div>
-            <ul>
-              <li data-i18n="r3_1">Sistema estéreo mediante dos cajas de audio profesionales con amplia respuesta en graves y definición en agudos.</li>
-              <li data-i18n="r3_2">Volumen con presencia cinematográfica, calibrado para una escucha envolvente dentro del espacio.</li>
-              <li data-i18n="r3_3">Autonomía acústica respecto al resto del espacio expositivo en montajes de sala independiente.</li>
-            </ul>
-          </div>
-
-          <div class="rider-card">
-            <div class="rider-head">
-              <h4 data-i18n="r4_t">04 · Operación &amp; Estabilidad</h4>
-              <span class="rider-spec" data-i18n="r4_s">BAJO MANTENIMIENTO</span>
-            </div>
-            <ul>
-              <li data-i18n="r4_1">Funcionamiento continuo y autónomo durante el horario completo de exhibición en formato instalación.</li>
-              <li data-i18n="r4_2">Requerimiento técnico estable y de bajo mantenimiento operativo una vez calibrado e instalado en sala.</li>
-              <li data-i18n="r4_3">Prioridad en una experiencia audiovisual directa, de fuerte impacto visual y sonoro, centrada en imagen en movimiento y música.</li>
-            </ul>
-          </div>
+        <div class="rider-col">
+          <h4>04 · OPERACIÓN</h4>
+          <ul>
+            <li data-i18n="r4_1">Funcionamiento continuo y autónomo durante el horario completo de exhibición.</li>
+            <li data-i18n="r4_2">Requerimiento técnico estable y de bajo mantenimiento operativo una vez calibrado.</li>
+            <li data-i18n="r4_3">Experiencia audiovisual directa centrada en imagen en movimiento, música y atmósfera.</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- 04 TRAYECTORIA & BIO -->
-    <section id="trayectoria">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-index" data-i18n="sec4_idx">04 / AUTORÍA &amp; RESPALDO</div>
-            <h2 data-i18n="sec4_title">Jorge Castro (Fisternni) &amp; Créditos del Proyecto</h2>
-          </div>
+    <!-- 04 TRAYECTORIA -->
+    <section class="sec-band" id="trayectoria">
+      <div class="sec-header">
+        <div class="sec-num" data-i18n="sec4_idx">04 // AUTORÍA</div>
+        <div class="sec-title-wrap">
+          <h2 data-i18n="sec4_title">Jorge Castro (Fisternni) &amp; Créditos</h2>
+        </div>
+        <span class="sec-ext" style="pointer-events:none;">MFA · MICA / CÓRDOBA</span>
+      </div>
+
+      <div class="cv-grid">
+        <div class="cv-left">
+          <div class="mini-kicker" data-i18n="sec4_dir_lbl">DIRECCIÓN, COMPOSICIÓN Y PRODUCCIÓN</div>
+          <h3>Jorge Eduardo Castro (Fisternni)</h3>
+          <div class="cv-sub">MFA Digital Arts (MICA, EE. UU.) · Prof. en Pintura y Bellas Artes</div>
+          <p data-i18n="sec4_bio_p">
+            Artista multimedial y sonoro radicado en Córdoba, Argentina, con trayectoria en video experimental, instalación, música electrónica, arte digital y procesos híbridos entre tecnología y cuerpo. Pionero en la integración de herramientas digitales e inteligencia artificial como extensión de la composición autoral.
+          </p>
+
+          <div class="mini-kicker" data-i18n="sec4_edu_t">FORMACIÓN, RESIDENCIAS &amp; PREMIOS</div>
+          <ul class="cv-list">
+            <li data-i18n="sec4_edu_1"><strong>Beca de Producción Raumars</strong> (Rauma, Finlandia, 2023/2024) — Arte y Tecnología.</li>
+            <li data-i18n="sec4_edu_2"><strong>Máster en Arte Digital (MFA)</strong>, Maryland Institute College of Art (MICA, EE. UU., 1999–2000) — Premio Mejor Tesis de Arte Digital.</li>
+            <li><strong>Premio Limbo</strong> — Fundación Telefónica (Buenos Aires, 2007) · <strong>Nominación MacArthur Rockefeller New Media</strong> (NY, 2000).</li>
+            <li><strong>Video Award 2000</strong> — Contemporary Museum (Baltimore) · <strong>Premio Incentivo al Video</strong> Antorchas / Rockefeller (1998).</li>
+          </ul>
         </div>
 
-        <div class="bio-grid">
-          <div class="card">
-            <div class="card-kicker" data-i18n="sec4_k">DIRECCIÓN, COMPOSICIÓN Y PRODUCCIÓN</div>
-            <h3>Jorge Eduardo Castro (Fisternni)</h3>
-            <p style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-muted);" data-i18n="sec4_sub">
-              MFA Digital Arts (MICA, EE. UU.) · Prof. en Pintura y Bellas Artes
-            </p>
-            <p data-i18n="sec4_p1">
-              Artista multimedial y sonoro radicado en Córdoba, Argentina, con trayectoria en video experimental, instalación, música electrónica, arte digital y procesos híbridos entre tecnología y cuerpo. Pionero en la integración de herramientas digitales e inteligencia artificial como extensión de la composición autoral.
-            </p>
-            <p data-i18n="sec4_p2">
-              A lo largo de su carrera ha producido, colaborado y compartido escena con referentes de la música experimental y electrónica internacional como Carsten Nicolai (Alva Noto), Byetone, Jacob Kirkegaard, Zbigniew Karkowski y Willie Crook, además de dirigir espacios y festivales clave en la escena de nuevos medios de Córdoba.
-            </p>
+        <div class="cv-right">
+          <div>
+            <div class="mini-kicker" data-i18n="sec4_ex_lbl">EXHIBICIONES &amp; GESTIÓN CULTURAL</div>
+            <ul class="cv-list">
+              <li data-i18n="sec4_ex_1"><strong>Circuito internacional:</strong> Museo Reina Sofía – Audiiosfera (España, 2021), Hardisk Museum (Francia, 2020), TSONAMI (Chile), LEM Festival (Barcelona), Ex Teresa (México DF), Bancor (Córdoba).</li>
+              <li data-i18n="sec4_ex_2"><strong>Dirección:</strong> Director de <strong>La Cúpula Galería MediaLab</strong>, el sello <strong>Sudamérica Electrónica</strong> y el <strong>Festival Santo Noise</strong>.</li>
+            </ul>
 
-            <div style="margin-top:24px;">
-              <div class="card-kicker" data-i18n="collab_title">COLABORACIONES DEL PROYECTO</div>
-              <div class="collab-grid">
-                <div class="collab-box">
-                  <strong>Franco Araoz</strong>
-                  <span data-i18n="col_1">Producción ejecutiva</span>
-                </div>
-                <div class="collab-box">
-                  <strong>Martín Moretto</strong>
-                  <span data-i18n="col_2">Guitarras</span>
-                </div>
-                <div class="collab-box">
-                  <strong>Magnetic Hill</strong>
-                  <span data-i18n="col_3">Guitarras &amp; textura sonora</span>
-                </div>
+            <div class="mini-kicker" style="margin-top:16px;" data-i18n="sec4_col_lbl">COLABORACIONES DEL PROYECTO</div>
+            <div class="collab-table">
+              <div class="collab-row">
+                <strong>Franco Araoz</strong>
+                <span data-i18n="col_1">Producción ejecutiva</span>
+              </div>
+              <div class="collab-row">
+                <strong>Martín Moretto</strong>
+                <span data-i18n="col_2">Guitarras</span>
+              </div>
+              <div class="collab-row">
+                <strong>Magnetic Hill</strong>
+                <span data-i18n="col_3">Guitarras &amp; textura sonora</span>
               </div>
             </div>
           </div>
 
-          <div class="card">
-            <div class="cred-block">
-              <h4 data-i18n="cred_1_t">Formación &amp; Residencias</h4>
-              <ul>
-                <li data-i18n="cred_1_1"><strong>Beca de Producción Raumars</strong> (Rauma, Finlandia, 2023/2024) — Arte y Tecnología.</li>
-                <li data-i18n="cred_1_2"><strong>Máster en Arte Digital (MFA)</strong>, Maryland Institute College of Art (MICA, EE. UU., 1999–2000) — Premio a la Mejor Tesis de Arte Digital.</li>
-                <li data-i18n="cred_1_3"><strong>Profesor en Pintura y Bellas Artes</strong> (1991) y docente titular universitario (UPC, UBP, MICA).</li>
-              </ul>
-            </div>
-
-            <div class="cred-block">
-              <h4 data-i18n="cred_2_t">Premios Seleccionados</h4>
-              <ul>
-                <li data-i18n="cred_2_1"><strong>Premio Limbo</strong> — Fundación Telefónica (Arte y Nuevas Tecnologías, Buenos Aires, 2007).</li>
-                <li data-i18n="cred_2_2"><strong>Nominación MacArthur Rockefeller New Media</strong> (Nueva York, 2000).</li>
-                <li data-i18n="cred_2_3"><strong>Video Award 2000</strong> — Contemporary Museum (Baltimore, EE. UU.).</li>
-                <li data-i18n="cred_2_4"><strong>Premio Incentivo al Video</strong> — Fundaciones Antorchas y Rockefeller (1998) &amp; Primer Premio Instalaciones Electrónicas Córdoba (1995).</li>
-              </ul>
-            </div>
-
-            <div class="cred-block" style="margin-bottom:0;">
-              <h4 data-i18n="cred_3_t">Exhibiciones &amp; Gestión</h4>
-              <ul>
-                <li data-i18n="cred_3_1"><strong>Exhibiciones internacionales:</strong> Museo Reina Sofía – Audiiosfera (España, 2021), Hardisk Museum (Francia, 2020), TSONAMI (Chile), LEM Festival (Barcelona), Ex Teresa (México DF), Bancor (Córdoba).</li>
-                <li data-i18n="cred_3_2"><strong>Dirección cultural:</strong> Director de <strong>La Cúpula Galería MediaLab</strong>, el sello <strong>Sudamérica Electrónica</strong> y el <strong>Festival Santo Noise</strong>.</li>
-              </ul>
+          <div class="emblem-box">
+            <img src="img/condor.png" alt="Emblema Condor Neck" />
+            <div>
+              <strong style="display:block; font-family:var(--display); letter-spacing:0.08em;">CONDOR NECK</strong>
+              <span style="font-size:0.74rem; color:var(--fg-dim);">EMBLEMA OFICIAL · SUDAMÉRICA ELECTRÓNICA / LA CÚPULA</span>
             </div>
           </div>
         </div>
@@ -1227,374 +1316,268 @@
     </section>
 
     <!-- 05 EPK -->
-    <section id="epk">
-      <div class="container">
-        <div class="section-header">
+    <section class="sec-band" id="epk">
+      <div class="sec-header">
+        <div class="sec-num" data-i18n="sec5_idx">05 // PRENSA &amp; FONDOS</div>
+        <div class="sec-title-wrap">
+          <h2 data-i18n="sec5_title">EPK / Dossier &amp; Enlaces Verificados</h2>
+        </div>
+        <span class="sec-ext" style="pointer-events:none;" data-i18n="sec5_badge">COPY-READY (ES / EN)</span>
+      </div>
+
+      <div class="epk-matrix">
+        <div class="epk-cell">
           <div>
-            <div class="section-index" data-i18n="sec5_idx">05 / PRENSA, FESTIVALES &amp; FONDOS</div>
-            <h2 data-i18n="sec5_title">EPK / Dossier de Postulación &amp; Enlaces Oficiales</h2>
+            <div class="mini-kicker" data-i18n="epk1_lbl">01 · BIO CORTA (~60 PALABRAS)</div>
+            <p id="bio-short">
+              Condor Neck es el proyecto audiovisual, musical y performático desarrollado por Jorge Castro (Fisternni) en Córdoba, Argentina. Combina música electrónica, rock experimental, videoclips de estética cinematográfica y procesos analógicos, integrando a Mathilda como presencia vocal rioplatense y visual que opera como avatar performático e interfaz poética entre lo humano y lo sintético.
+            </p>
           </div>
-          <span class="kicker" style="margin:0;" data-i18n="sec5_badge">TEXTOS LISTOS PARA COPIAR EN EL IDIOMA ACTIVO (ES / EN)</span>
+          <button class="n-btn" onclick="copyText('bio-short')" data-i18n="copy_btn">COPIAR TEXTO ⎘</button>
         </div>
 
-        <div class="epk-grid">
-          <div class="epk-card">
-            <div>
-              <div class="epk-meta" data-i18n="epk_1_m">BIO CORTA · FESTIVALES (~60 PALABRAS)</div>
-              <p class="epk-text" id="bio-short">
-                Condor Neck es el proyecto audiovisual, musical y performático desarrollado por Jorge Castro (Fisternni) en Córdoba, Argentina. Combina música electrónica, rock experimental, videoclips de estética cinematográfica y procesos analógicos, integrando a Mathilda como presencia vocal rioplatense y visual que opera como avatar performático e interfaz poética entre lo humano y lo sintético.
-              </p>
-            </div>
-            <button type="button" class="btn" onclick="copyBio('bio-short')" data-i18n="copy_btn">Copiar texto ⎘</button>
+        <div class="epk-cell">
+          <div>
+            <div class="mini-kicker" data-i18n="epk2_lbl">02 · BIO MEDIA (~115 PALABRAS)</div>
+            <p id="bio-medium">
+              Desarrollado en Córdoba, Argentina, en el cruce entre La Cúpula Galería MediaLab y el sello Sudamérica Electrónica, Condor Neck es el proyecto audiovisual y sonoro de Jorge Castro (Fisternni), con colaboraciones de Franco Araoz, Martín Moretto y Magnetic Hill. Dentro de este universo aparece Mathilda, una presencia vocal rioplatense y visual que funciona como avatar performático, alter ego expandido e interfaz poética entre lo humano, lo sintético y lo emocional. Su obra abarca videoclips concebidos en formato cinematográfico 16:9, el álbum Melody Parado, un nuevo disco de rock microtonal experimental en producción y presentaciones de Live Show y cine expandido.
+            </p>
           </div>
-
-          <div class="epk-card">
-            <div>
-              <div class="epk-meta" data-i18n="epk_2_m">BIO MEDIA · PROGRAMACIÓN (~115 PALABRAS)</div>
-              <p class="epk-text" id="bio-mid">
-                Desarrollado en Córdoba, Argentina, en el cruce entre La Cúpula Galería MediaLab y el sello Sudamérica Electrónica, Condor Neck es el proyecto audiovisual y sonoro de Jorge Castro (Fisternni), con colaboraciones de Franco Araoz, Martín Moretto y Magnetic Hill. Dentro de este universo aparece Mathilda, una presencia vocal rioplatense y visual que funciona como avatar performático, alter ego expandido e interfaz poética entre lo humano, lo sintético y lo emocional. Su obra abarca videoclips concebidos en formato cinematográfico 16:9, el álbum Melody Parado, un nuevo disco de rock microtonal experimental en producción y presentaciones de Live Show y cine expandido.
-              </p>
-            </div>
-            <button type="button" class="btn" onclick="copyBio('bio-mid')" data-i18n="copy_btn">Copiar texto ⎘</button>
-          </div>
-
-          <div class="epk-card">
-            <div>
-              <div class="epk-meta" data-i18n="epk_3_m">CURATORIAL · FONDOS &amp; BECAS (~135 PALABRAS)</div>
-              <p class="epk-text" id="bio-cur">
-                Condor Neck articula videoclip experimental, música electrónica, arte medial y puesta escénica bajo la dirección de Jorge Castro (Fisternni), con Mathilda como interfaz vocal y visual entre lo humano y lo sintético. La propuesta integra herramientas digitales e inteligencia artificial dentro de una cadena estrictamente autoral de edición cinematográfica y mezcla analógica en consola y cinta, proyectándose hacia formatos de Live Show e instalación audiovisual en gran escala. El proyecto cuenta con el respaldo de la trayectoria de Jorge Castro: Máster en Arte Digital (MICA, EE. UU.), becario de producción en Raumars (Finlandia, 2023/2024), Premio Limbo (Fundación Telefónica), exhibido en Museo Reina Sofía y Hardisk Museum, y director de La Cúpula Galería MediaLab y el Festival Santo Noise.
-              </p>
-            </div>
-            <button type="button" class="btn" onclick="copyBio('bio-cur')" data-i18n="copy_btn">Copiar texto ⎘</button>
-          </div>
+          <button class="n-btn" onclick="copyText('bio-medium')" data-i18n="copy_btn">COPIAR TEXTO ⎘</button>
         </div>
 
-        <div class="card-kicker" style="margin-bottom:14px;" data-i18n="links_title">ENLACES OFICIALES VERIFICADOS</div>
-        <div class="links-grid">
-          <a href="https://youtube.com/playlist?list=PLpGgTuHeqBO16wEqHwSxdGQtyV2w4tYFV&si=qWNLsY1F5VWDshqq" target="_blank" rel="noopener" class="ext-link">
-            <div>
-              <small>YouTube · Playlist Videoclips</small>
-              <strong>Condor Neck (La Cúpula)</strong>
-            </div>
-            <span>↗</span>
-          </a>
-          <a href="https://open.spotify.com/intl-es/artist/1i9Kyq0eHjEQvJOSFtc1Ex?si=F6kWD1XfSoqEBSMBwJPVhQ" target="_blank" rel="noopener" class="ext-link">
-            <div>
-              <small>Spotify · Perfil de Artista</small>
-              <strong>Condor Neck</strong>
-            </div>
-            <span>↗</span>
-          </a>
-          <a href="https://sudamericaelectronica.bandcamp.com/" target="_blank" rel="noopener" class="ext-link">
-            <div>
-              <small>Bandcamp · Sello</small>
-              <strong>Sudamérica Electrónica</strong>
-            </div>
-            <span>↗</span>
-          </a>
-          <a href="https://www.instagram.com/condor_neck/" target="_blank" rel="noopener" class="ext-link">
-            <div>
-              <small>Instagram</small>
-              <strong>@condor_neck</strong>
-            </div>
-            <span>↗</span>
-          </a>
-          <a href="https://www.tiktok.com/@condor_neck" target="_blank" rel="noopener" class="ext-link">
-            <div>
-              <small>TikTok</small>
-              <strong>@condor_neck</strong>
-            </div>
-            <span>↗</span>
-          </a>
-          <a href="https://www.facebook.com/profile.php?id=100071090141342" target="_blank" rel="noopener" class="ext-link">
-            <div>
-              <small>Facebook · Página Oficial</small>
-              <strong>Condor Neck</strong>
-            </div>
-            <span>↗</span>
-          </a>
+        <div class="epk-cell">
+          <div>
+            <div class="mini-kicker" data-i18n="epk3_lbl">03 · CURATORIAL / BECAS (~135 PALABRAS)</div>
+            <p id="bio-curatorial">
+              Condor Neck articula videoclip experimental, música electrónica, arte medial y puesta escénica bajo la dirección de Jorge Castro (Fisternni), con Mathilda como interfaz vocal y visual entre lo humano y lo sintético. La propuesta integra herramientas digitales e inteligencia artificial dentro de una cadena estrictamente autoral de edición cinematográfica y mezcla analógica en consola y cinta, proyectándose hacia formatos de Live Show e instalación audiovisual en gran escala. El proyecto cuenta con el respaldo de la trayectoria de Jorge Castro: Máster en Arte Digital (MICA, EE. UU.), becario de producción en Raumars (Finlandia, 2023/2024), Premio Limbo (Fundación Telefónica), exhibido en Museo Reina Sofía y Hardisk Museum, y director de La Cúpula Galería MediaLab y el Festival Santo Noise.
+            </p>
+          </div>
+          <button class="n-btn" onclick="copyText('bio-curatorial')" data-i18n="copy_btn">COPIAR TEXTO ⎘</button>
         </div>
+      </div>
+
+      <div class="links-strip">
+        <a href="https://youtube.com/playlist?list=PLpGgTuHeqBO16wEqHwSxdGQtyV2w4tYFV&si=qWNLsY1F5VWDshqq" target="_blank" rel="noopener" class="link-tile"><span>YOUTUBE</span><span>↗</span></a>
+        <a href="https://open.spotify.com/intl-es/artist/1i9Kyq0eHjEQvJOSFtc1Ex?si=F6kWD1XfSoqEBSMBwJPVhQ" target="_blank" rel="noopener" class="link-tile"><span>SPOTIFY</span><span>↗</span></a>
+        <a href="https://sudamericaelectronica.bandcamp.com/" target="_blank" rel="noopener" class="link-tile"><span>BANDCAMP</span><span>↗</span></a>
+        <a href="https://www.instagram.com/condor_neck/" target="_blank" rel="noopener" class="link-tile"><span>INSTAGRAM</span><span>↗</span></a>
+        <a href="https://www.tiktok.com/@condor_neck" target="_blank" rel="noopener" class="link-tile"><span>TIKTOK</span><span>↗</span></a>
+        <a href="https://www.facebook.com/profile.php?id=100071090141342" target="_blank" rel="noopener" class="link-tile"><span>FACEBOOK</span><span>↗</span></a>
       </div>
     </section>
-  </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="img/condor.png" alt="Condor Neck" />
-        <span>CONDOR NECK — Jorge Castro (Fisternni)</span>
-      </div>
-      <span>La Cúpula Galería MediaLab · Sudamérica Electrónica · Córdoba, Argentina</span>
-    </div>
-  </footer>
-
-  <div class="toast" id="toast">Texto copiado al portapapeles</div>
+    <footer>
+      <div>CONDOR NECK — JORGE CASTRO (FISTERNNI)</div>
+      <div>LA CÚPULA GALERÍA MEDIALAB · SUDAMÉRICA ELECTRÓNICA · CÓRDOBA, ARGENTINA</div>
+    </footer>
+  </div>
 
   <script>
-    const translations = {
+    const i18n = {
       es: {
-        nav_sub: "CÓRDOBA · ARGENTINA · LA CÚPULA MEDIALAB",
-        nav_videos: "Videoclips",
-        nav_music: "Música",
-        nav_live: "Live Show",
-        nav_bio: "Trayectoria / Bio",
-        nav_epk: "EPK",
-        hero_kicker: "CÓRDOBA — ARGENTINA · LA CÚPULA GALERÍA MEDIALAB · SUDAMÉRICA ELECTRÓNICA",
-        hero_desc: "Proyecto audiovisual, musical y performático desarrollado por <strong>Jorge Castro (Fisternni)</strong> en Córdoba, Argentina. Combina música electrónica, rock experimental, visuales generativos, montaje cinematográfico y procesos analógicos, integrando a <strong>Mathilda</strong> como presencia vocal rioplatense y visual que opera como avatar performático, alter ego expandido e interfaz poética entre lo humano, lo sintético y lo emocional.",
-        cta_videos: "Ver Videoclips ↓",
-        cta_live: "Live Show & Rider",
-        cta_epk: "EPK / Dossier",
-        meta_1_label: "Dirección, Composición & Producción",
-        meta_2_label: "Presencia Vocal & Visual / Interfaz Poética",
-        meta_2_val: "Mathilda (Voz rioplatense & avatar performático)",
-        meta_3_label: "Ejes del Proyecto",
-        meta_3_val: "Videoclips · Música · Live Show & Cine Expandido",
-        meta_4_label: "Base & Sello",
-        hero_fig_left: "ESTUDIO LA CÚPULA · CÓRDOBA",
-        sec1_idx: "01 / IMAGEN EN MOVIMIENTO",
+        nav_videos: "01/VIDEOCLIPS",
+        nav_music: "02/MÚSICA",
+        nav_live: "03/LIVE SHOW",
+        nav_bio: "04/AUTORÍA",
+        nav_epk: "05/EPK",
+        hero_lead: "Proyecto audiovisual, musical y performático dirigido por <strong>Jorge Castro (Fisternni)</strong>. Articula música electrónica, rock experimental, videoclips en formato cinematográfico y mezcla analógica, integrando a <strong>Mathilda</strong> como presencia vocal rioplatense y visual que opera como avatar performático, alter ego expandido e interfaz poética entre lo humano y lo sintético.",
+        btn_watch: "▶ VER VIDEOCLIPS",
+        btn_live: "RIDER & CINE EXPANDIDO",
+        btn_epk: "DOSSIER / EPK",
+        meta_1_k: "DIRECCIÓN, COMPOSICIÓN & PRODUCCIÓN",
+        meta_2_k: "PRESENCIA VOCAL & VISUAL",
+        meta_2_v: "Mathilda — Voz rioplatense & interfaz poética",
+        meta_3_k: "FORMATOS ACTIVOS",
+        meta_3_v: "Videoclips 16:9 · Álbumes · Live Show & Sala",
+        meta_4_k: "BASE & SELLO",
+        sec1_idx: "01 // IMAGEN",
         sec1_title: "Videoclips & Archivo Audiovisual",
-        sec1_btn: "Abrir playlist completa en YouTube (La Cúpula) ↗",
-        sec1_bar_l: "PLAYLIST OFICIAL DE VIDEOCLIPS · ORDENADA DESDE EL ÚLTIMO VIDEO SUBIDO",
-        sec1_bar_r: "FORMATO CINEMATOGRÁFICO 16:9 · GRANO FÍLMICO Y ALTO CONTRASTE",
-        sec1_list_title: "Videoclips & Piezas Seleccionadas",
-        vid_1_sub: "Videoclip oficial",
-        vid_2_sub: "Videoclip / Pieza conceptual",
-        vid_3_sub: "Serie de videoclips estrenados",
-        vid_4_sub: "Videoclips experimentales",
-        vid_5_title: "Cortos & Ensayos Visuales en YouTube",
-        vid_5_sub: "Piezas breves, capítulos como La Pecera y material audiovisual expandido",
-        sec1_lang_k: "LENGUAJE VISUAL",
-        sec1_lang_t: "Montaje cinematográfico, vacío y contraste",
-        sec1_lang_p1: "Los videoclips de Condor Neck funcionan como piezas autónomas de cine experimental y como núcleo visual de su puesta en vivo. La imagen trabaja sobre contrastes extremos, superficies sintéticas, siluetas, reflejos y una fuerte economía formal, evitando el brillo plástico digital en favor de la textura fílmica y la atmósfera física.",
-        sec1_lang_p2: "Cada pieza articula dirección autoral, generación visual híbrida y edición rítmica en estrecho diálogo con la voz sintética rioplatense de Mathilda y la instrumentación eléctrica y electrónica.",
-        sec1_lang_btn: "Ver proyección hacia Live Show & Sala ↓",
-        gallery_title: "ARCHIVO VISUAL · FOTOGRAMAS & ESCENA DE ESTUDIO",
-        ph_1: "ARQUITECTURA / CONTRASTE",
-        ph_2: "VOZ & BATERÍA EN VIVO",
-        ph_3: "SESIÓN ANALÓGICA / RHODES",
-        sec2_idx: "02 / ARCHIVO SONORO",
+        sec1_yt: "YOUTUBE PLAYLIST ↗",
+        sec1_cap1: "PLAYLIST OFICIAL · ORDENADA DESDE EL ÚLTIMO VIDEO SUBIDO",
+        sec1_cap2: "16:9 CINEMATOGRÁFICO · GRANO FÍLMICO",
+        sec1_list_title: "ÍNDICE DE PIEZAS & VIDEOCLIPS",
+        v_1: "Videoclip oficial",
+        v_2: "Videoclip / Pieza conceptual",
+        v_3: "Serie de videoclips estrenados",
+        v_4: "Videoclips experimentales",
+        v_5_t: "Cortos & Ensayos en YouTube",
+        v_5_d: "Capítulos como La Pecera y piezas expandidas",
+        sec1_lang_p: "Montaje cinematográfico sobre contrastes extremos, siluetas, reflejos y economía formal: piezas autónomas de cine experimental que funcionan a la vez como núcleo visual de la puesta en vivo.",
+        sec2_idx: "02 // SONIDO",
         sec2_title: "Música, Catálogo & Producción Analógica",
-        studio_fig: "LABORATORIO SONORO · HARDWARE & CINTA",
-        sec2_dev_k: "EN DESARROLLO · PRÓXIMO ÁLBUM",
+        sec2_cat_t: "CATÁLOGO SELECCIONADO · SUDAMÉRICA ELECTRÓNICA",
+        sec2_dev_lbl: "EN DESARROLLO · PRÓXIMO ÁLBUM",
         sec2_dev_t: "Nuevo Álbum de Rock Microtonal Experimental",
         sec2_dev_p: "Investigación sobre sistemas de afinación no temperados, guitarras saturadas, densidad rítmica y voz sintética rioplatense, profundizando el cruce visceral entre rock experimental, noise y electrónica cruda.",
-        sec2_cat_t: "Discografía & Catálogo Publicado",
-        sec2_cat_p: "Con el álbum <strong>Melody Parado</strong> y decenas de piezas publicadas a través de <strong>Sudamérica Electrónica</strong>, el catálogo reúne electrónica densa, drum and bass crudo, downtempo y guitarras sin filtros:",
-        sec2_proc_k: "FLUJO DE PRODUCCIÓN",
-        sec2_proc_t: "Proceso Híbrido & Trabajo Sonoro Analógico",
-        sec2_proc_p: "La producción articula composición humana, herramientas de inteligencia artificial y procesamiento digital (<strong>Ableton Live</strong>, DSP Mantra, Neural DSP) con mezcla física en consola analógica <strong>Behringer de 48 canales</strong> y cinta abierta, trabajando con stems secos y textura real en lugar de reverberación artificial.",
-        sec3_idx: "03 / ESCENA, SALA & DISPOSITIVO",
+        sec2_wf_t: "Proceso Híbrido & Trabajo Sonoro Analógico",
+        sec2_wf_p: "Articula composición humana, herramientas de IA y procesamiento digital (<strong>Ableton Live</strong>, DSP Mantra, Neural DSP) con mezcla física en consola analógica <strong>Behringer de 48 canales</strong> y cinta abierta, trabajando con stems secos y textura real.",
+        sec3_idx: "03 // ESCENA & SALA",
         sec3_title: "Live Show & Cine Expandido — Propuesta Técnica",
-        sec3_badge: "FORMATO CINEMATOGRÁFICO 16:9 · GRAN ESCALA",
-        sec3_con_k: "CONCEPTO ESCÉNICO E INSTALACIÓN AUDIOVISUAL",
-        sec3_con_t: "De los videoclips al espacio inmersivo",
-        sec3_con_p1: "A partir de su cuerpo de videoclips, Condor Neck proyecta su universo hacia el formato de <strong>Live Show</strong>, cine expandido e instalación audiovisual. Los trabajos visuales son concebidos específicamente para pantalla de gran formato, proponiendo una experiencia inmersiva donde imagen en movimiento, sonido y espacio arquitectónico operan como una misma unidad atmosférica.",
-        sec3_con_p2: "La puesta escénica y expositiva trabaja sobre contrastes extremos, siluetas, reflejos y una economía formal rigurosa donde el vacío y la luz estructuran la escena, con <strong>Mathilda</strong> como presencia vocal y visual que articula la dimensión performática entre lo humano y lo sintético.",
-        mod_1_t: "1. Live Show Audiovisual",
-        mod_1_s: "Set en vivo de música electrónica, rock experimental y visuales cinematográficos sincronizados en gran formato.",
-        mod_2_t: "2. Instalación / Sala de Cine Expandido",
-        mod_2_s: "Presentación continua y autónoma en sala independiente oscurecida (formato exhibido en Bancor y espacios de arte medial).",
-        live_fig: "DISPOSITIVO DE CONTROL & PERFORMANCE",
-        r1_t: "01 · Dispositivo Visual",
-        r1_1: "Pantalla LED de gran formato ocupando la mayor superficie posible de la pared principal de la sala o escenario.",
-        r1_2: "Resolución de alta definición, priorizando contraste, negros profundos y reproducción fiel de detalle en visuales de bajo nivel lumínico.",
-        r1_3: "Reproducción continua en loop de 4 a 5 piezas audiovisuales en formato cinematográfico 16:9 (en modalidad instalación).",
-        r1_4: "Sistema autónomo de reproducción durante todo el período expositivo o sincronización en vivo.",
-        r2_t: "02 · Dispositivo Espacial",
-        r2_s: "SALA OSCURECIDA",
-        r2_1: "Sala oscurecida o con control lumínico parcial para preservar la profundidad de los negros en pantalla.",
-        r2_2: "Iluminación mínima y sectorizada, evitando cualquier contaminación lumínica directa sobre la superficie de proyección o LED.",
-        r2_3: "Incorporación de bancos o asientos sobre la pared opuesta para permitir permanencia y escucha prolongada.",
-        r2_4: "Entorno contemplativo cercano al cine expandido y a la escucha inmersiva.",
-        r3_t: "03 · Sonido",
-        r3_1: "Sistema estéreo mediante dos cajas de audio profesionales con amplia respuesta en graves y definición en agudos.",
-        r3_2: "Volumen con presencia cinematográfica, calibrado para una escucha envolvente dentro del espacio.",
-        r3_3: "Autonomía acústica respecto al resto del espacio expositivo en montajes de sala independiente.",
-        r4_t: "04 · Operación & Estabilidad",
-        r4_s: "BAJO MANTENIMIENTO",
-        r4_1: "Funcionamiento continuo y autónomo durante el horario completo de exhibición en formato instalación.",
-        r4_2: "Requerimiento técnico estable y de bajo mantenimiento operativo una vez calibrado e instalado en sala.",
-        r4_3: "Prioridad en una experiencia audiovisual directa, de fuerte impacto visual y sonoro, centrada en imagen en movimiento y música.",
-        sec4_idx: "04 / AUTORÍA & RESPALDO",
-        sec4_title: "Jorge Castro (Fisternni) & Créditos del Proyecto",
-        sec4_k: "DIRECCIÓN, COMPOSICIÓN Y PRODUCCIÓN",
-        sec4_sub: "MFA Digital Arts (MICA, EE. UU.) · Prof. en Pintura y Bellas Artes",
-        sec4_p1: "Artista multimedial y sonoro radicado en Córdoba, Argentina, con trayectoria en video experimental, instalación, música electrónica, arte digital y procesos híbridos entre tecnología y cuerpo. Pionero en la integración de herramientas digitales e inteligencia artificial como extensión de la composición autoral.",
-        sec4_p2: "A lo largo de su carrera ha producido, colaborado y compartido escena con referentes de la música experimental y electrónica internacional como Carsten Nicolai (Alva Noto), Byetone, Jacob Kirkegaard, Zbigniew Karkowski y Willie Crook, además de dirigir espacios y festivales clave en la escena de nuevos medios de Córdoba.",
-        collab_title: "COLABORACIONES DEL PROYECTO",
+        sec3_badge: "16:9 GRAN FORMATO",
+        sec3_c_lbl: "CONCEPTO ESCÉNICO E INSTALACIÓN AUDIOVISUAL",
+        sec3_c_p1: "A partir de su cuerpo de videoclips, Condor Neck proyecta su universo hacia el formato de <strong>Live Show</strong>, cine expandido e instalación audiovisual. Los trabajos visuales son concebidos específicamente para pantalla de gran formato, proponiendo una experiencia inmersiva donde imagen en movimiento, sonido y espacio arquitectónico operan como una misma unidad atmosférica.",
+        sec3_c_p2: "La puesta escénica y expositiva trabaja sobre contrastes extremos, siluetas, reflejos y una economía formal rigurosa donde el vacío y la luz estructuran la escena, con <strong>Mathilda</strong> como presencia vocal y visual que articula la dimensión performática entre lo humano y lo sintético.",
+        sec3_mod_lbl: "MODALIDADES DE PRESENTACIÓN",
+        sec3_m1_t: "01. Live Show Audiovisual",
+        sec3_m1_d: "Set en vivo de música electrónica, rock experimental y visuales cinematográficos sincronizados en gran formato.",
+        sec3_m2_t: "02. Instalación / Sala de Cine Expandido",
+        sec3_m2_d: "Presentación continua y autónoma en sala independiente oscurecida (formato exhibido en Bancor y espacios de arte medial).",
+        r1_1: "Pantalla LED de gran formato ocupando la mayor superficie posible de la pared principal.",
+        r1_2: "Alta definición priorizando contraste, negros profundos y detalle en bajo nivel lumínico.",
+        r1_3: "Loop continuo de 4 a 5 piezas en formato cinematográfico 16:9 (en instalación).",
+        r1_4: "Reproducción autónoma durante todo el período expositivo o sincronización en vivo.",
+        r2_1: "Sala oscurecida o con control lumínico parcial para preservar negros en pantalla.",
+        r2_2: "Iluminación mínima y sectorizada, sin contaminación lumínica sobre el LED.",
+        r2_3: "Bancos o asientos en la pared opuesta para permanencia y escucha prolongada.",
+        r2_4: "Entorno contemplativo de cine expandido y escucha inmersiva.",
+        r3_1: "Sistema estéreo con dos cajas profesionales de amplia respuesta en graves y agudos.",
+        r3_2: "Volumen con presencia cinematográfica, calibrado para escucha envolvente.",
+        r3_3: "Autonomía acústica respecto al resto del espacio en montajes de sala independiente.",
+        r4_1: "Funcionamiento continuo y autónomo durante el horario completo de exhibición.",
+        r4_2: "Requerimiento técnico estable y de bajo mantenimiento operativo una vez calibrado.",
+        r4_3: "Experiencia audiovisual directa centrada en imagen en movimiento, música y atmósfera.",
+        sec4_idx: "04 // AUTORÍA",
+        sec4_title: "Jorge Castro (Fisternni) & Créditos",
+        sec4_dir_lbl: "DIRECCIÓN, COMPOSICIÓN Y PRODUCCIÓN",
+        sec4_bio_p: "Artista multimedial y sonoro radicado en Córdoba, Argentina, con trayectoria en video experimental, instalación, música electrónica, arte digital y procesos híbridos entre tecnología y cuerpo. Pionero en la integración de herramientas digitales e inteligencia artificial como extensión de la composición autoral.",
+        sec4_edu_t: "FORMACIÓN, RESIDENCIAS & PREMIOS",
+        sec4_edu_1: "<strong>Beca de Producción Raumars</strong> (Rauma, Finlandia, 2023/2024) — Arte y Tecnología.",
+        sec4_edu_2: "<strong>Máster en Arte Digital (MFA)</strong>, Maryland Institute College of Art (MICA, EE. UU., 1999–2000) — Premio Mejor Tesis de Arte Digital.",
+        sec4_ex_lbl: "EXHIBICIONES & GESTIÓN CULTURAL",
+        sec4_ex_1: "<strong>Circuito internacional:</strong> Museo Reina Sofía – Audiiosfera (España, 2021), Hardisk Museum (Francia, 2020), TSONAMI (Chile), LEM Festival (Barcelona), Ex Teresa (México DF), Bancor (Córdoba).",
+        sec4_ex_2: "<strong>Dirección:</strong> Director de <strong>La Cúpula Galería MediaLab</strong>, el sello <strong>Sudamérica Electrónica</strong> y el <strong>Festival Santo Noise</strong>.",
+        sec4_col_lbl: "COLABORACIONES DEL PROYECTO",
         col_1: "Producción ejecutiva",
         col_2: "Guitarras",
         col_3: "Guitarras & textura sonora",
-        cred_1_t: "Formación & Residencias",
-        cred_1_1: "<strong>Beca de Producción Raumars</strong> (Rauma, Finlandia, 2023/2024) — Arte y Tecnología.",
-        cred_1_2: "<strong>Máster en Arte Digital (MFA)</strong>, Maryland Institute College of Art (MICA, EE. UU., 1999–2000) — Premio a la Mejor Tesis de Arte Digital.",
-        cred_1_3: "<strong>Profesor en Pintura y Bellas Artes</strong> (1991) y docente titular universitario (UPC, UBP, MICA).",
-        cred_2_t: "Premios Seleccionados",
-        cred_2_1: "<strong>Premio Limbo</strong> — Fundación Telefónica (Arte y Nuevas Tecnologías, Buenos Aires, 2007).",
-        cred_2_2: "<strong>Nominación MacArthur Rockefeller New Media</strong> (Nueva York, 2000).",
-        cred_2_3: "<strong>Video Award 2000</strong> — Contemporary Museum (Baltimore, EE. UU.).",
-        cred_2_4: "<strong>Premio Incentivo al Video</strong> — Fundaciones Antorchas y Rockefeller (1998) & Primer Premio Instalaciones Electrónicas Córdoba (1995).",
-        cred_3_t: "Exhibiciones & Gestión",
-        cred_3_1: "<strong>Exhibiciones internacionales:</strong> Museo Reina Sofía – Audiiosfera (España, 2021), Hardisk Museum (Francia, 2020), TSONAMI (Chile), LEM Festival (Barcelona), Ex Teresa (México DF), Bancor (Córdoba).",
-        cred_3_2: "<strong>Dirección cultural:</strong> Director de <strong>La Cúpula Galería MediaLab</strong>, el sello <strong>Sudamérica Electrónica</strong> y el <strong>Festival Santo Noise</strong>.",
-        sec5_idx: "05 / PRENSA, FESTIVALES & FONDOS",
-        sec5_title: "EPK / Dossier de Postulación & Enlaces Oficiales",
-        sec5_badge: "TEXTOS LISTOS PARA COPIAR EN EL IDIOMA ACTIVO (ES / EN)",
-        epk_1_m: "BIO CORTA · FESTIVALES (~60 PALABRAS)",
-        epk_2_m: "BIO MEDIA · PROGRAMACIÓN (~115 PALABRAS)",
-        epk_3_m: "CURATORIAL · FONDOS & BECAS (~135 PALABRAS)",
-        copy_btn: "Copiar texto ⎘",
-        links_title: "ENLACES OFICIALES VERIFICADOS",
+        sec5_idx: "05 // PRENSA & FONDOS",
+        sec5_title: "EPK / Dossier & Enlaces Verificados",
+        sec5_badge: "COPY-READY (ES / EN)",
+        epk1_lbl: "01 · BIO CORTA (~60 PALABRAS)",
+        epk2_lbl: "02 · BIO MEDIA (~115 PALABRAS)",
+        epk3_lbl: "03 · CURATORIAL / BECAS (~135 PALABRAS)",
+        copy_btn: "COPIAR TEXTO ⎘",
         bio_short: "Condor Neck es el proyecto audiovisual, musical y performático desarrollado por Jorge Castro (Fisternni) en Córdoba, Argentina. Combina música electrónica, rock experimental, videoclips de estética cinematográfica y procesos analógicos, integrando a Mathilda como presencia vocal rioplatense y visual que opera como avatar performático e interfaz poética entre lo humano y lo sintético.",
-        bio_mid: "Desarrollado en Córdoba, Argentina, en el cruce entre La Cúpula Galería MediaLab y el sello Sudamérica Electrónica, Condor Neck es el proyecto audiovisual y sonoro de Jorge Castro (Fisternni), con colaboraciones de Franco Araoz, Martín Moretto y Magnetic Hill. Dentro de este universo aparece Mathilda, una presencia vocal rioplatense y visual que funciona como avatar performático, alter ego expandido e interfaz poética entre lo humano, lo sintético y lo emocional. Su obra abarca videoclips concebidos en formato cinematográfico 16:9, el álbum Melody Parado, un nuevo disco de rock microtonal experimental en producción y presentaciones de Live Show y cine expandido.",
-        bio_cur: "Condor Neck articula videoclip experimental, música electrónica, arte medial y puesta escénica bajo la dirección de Jorge Castro (Fisternni), con Mathilda como interfaz vocal y visual entre lo humano y lo sintético. La propuesta integra herramientas digitales e inteligencia artificial dentro de una cadena estrictamente autoral de edición cinematográfica y mezcla analógica en consola y cinta, proyectándose hacia formatos de Live Show e instalación audiovisual en gran escala. El proyecto cuenta con el respaldo de la trayectoria de Jorge Castro: Máster en Arte Digital (MICA, EE. UU.), becario de producción en Raumars (Finlandia, 2023/2024), Premio Limbo (Fundación Telefónica), exhibido en Museo Reina Sofía y Hardisk Museum, y director de La Cúpula Galería MediaLab y el Festival Santo Noise.",
-        toast: "Texto copiado al portapapeles"
+        bio_medium: "Desarrollado en Córdoba, Argentina, en el cruce entre La Cúpula Galería MediaLab y el sello Sudamérica Electrónica, Condor Neck es el proyecto audiovisual y sonoro de Jorge Castro (Fisternni), con colaboraciones de Franco Araoz, Martín Moretto y Magnetic Hill. Dentro de este universo aparece Mathilda, una presencia vocal rioplatense y visual que funciona como avatar performático, alter ego expandido e interfaz poética entre lo humano, lo sintético y lo emocional. Su obra abarca videoclips concebidos en formato cinematográfico 16:9, el álbum Melody Parado, un nuevo disco de rock microtonal experimental en producción y presentaciones de Live Show y cine expandido.",
+        bio_curatorial: "Condor Neck articula videoclip experimental, música electrónica, arte medial y puesta escénica bajo la dirección de Jorge Castro (Fisternni), con Mathilda como interfaz vocal y visual entre lo humano y lo sintético. La propuesta integra herramientas digitales e inteligencia artificial dentro de una cadena estrictamente autoral de edición cinematográfica y mezcla analógica en consola y cinta, proyectándose hacia formatos de Live Show e instalación audiovisual en gran escala. El proyecto cuenta con el respaldo de la trayectoria de Jorge Castro: Máster en Arte Digital (MICA, EE. UU.), becario de producción en Raumars (Finlandia, 2023/2024), Premio Limbo (Fundación Telefónica), exhibido en Museo Reina Sofía y Hardisk Museum, y director de La Cúpula Galería MediaLab y el Festival Santo Noise."
       },
       en: {
-        nav_sub: "CÓRDOBA · ARGENTINA · LA CÚPULA MEDIALAB",
-        nav_videos: "Music Videos",
-        nav_music: "Music",
-        nav_live: "Live Show",
-        nav_bio: "Background / Bio",
-        nav_epk: "EPK",
-        hero_kicker: "CÓRDOBA — ARGENTINA · LA CÚPULA GALERÍA MEDIALAB · SUDAMÉRICA ELECTRÓNICA",
-        hero_desc: "Audiovisual, musical, and performance project developed by <strong>Jorge Castro (Fisternni)</strong> in Córdoba, Argentina. Merging electronic music, experimental rock, generative visuals, cinematic editing, and analog processes, it integrates <strong>Mathilda</strong> as a Rioplatense vocal and visual presence operating as a performative avatar, expanded alter ego, and poetic interface between the human, the synthetic, and the emotional.",
-        cta_videos: "Watch Music Videos ↓",
-        cta_live: "Live Show & Rider",
-        cta_epk: "EPK / Dossier",
-        meta_1_label: "Direction, Composition & Production",
-        meta_2_label: "Vocal & Visual Presence / Poetic Interface",
-        meta_2_val: "Mathilda (Rioplatense voice & performative avatar)",
-        meta_3_label: "Core Axes",
-        meta_3_val: "Music Videos · Music · Live Show & Expanded Cinema",
-        meta_4_label: "Base & Label",
-        hero_fig_left: "LA CÚPULA STUDIO · CÓRDOBA",
-        sec1_idx: "01 / MOVING IMAGE",
+        nav_videos: "01/VIDEOS",
+        nav_music: "02/MUSIC",
+        nav_live: "03/LIVE SHOW",
+        nav_bio: "04/AUTHORSHIP",
+        nav_epk: "05/EPK",
+        hero_lead: "Audiovisual, musical, and performance project directed by <strong>Jorge Castro (Fisternni)</strong>. Bridging electronic music, experimental rock, cinematic music videos, and analog mixing, it integrates <strong>Mathilda</strong> as a Rioplatense vocal and visual presence operating as a performance avatar, expanded alter ego, and poetic interface between human and synthetic realms.",
+        btn_watch: "▶ WATCH MUSIC VIDEOS",
+        btn_live: "RIDER & EXPANDED CINEMA",
+        btn_epk: "DOSSIER / EPK",
+        meta_1_k: "DIRECTION, COMPOSITION & PRODUCTION",
+        meta_2_k: "VOCAL & VISUAL PRESENCE",
+        meta_2_v: "Mathilda — Rioplatense voice & poetic interface",
+        meta_3_k: "ACTIVE FORMATS",
+        meta_3_v: "16:9 Music Videos · Albums · Live Show & Installation",
+        meta_4_k: "BASE & LABEL",
+        sec1_idx: "01 // MOVING IMAGE",
         sec1_title: "Music Videos & Audiovisual Archive",
-        sec1_btn: "Open full YouTube playlist (La Cúpula) ↗",
-        sec1_bar_l: "OFFICIAL MUSIC VIDEO PLAYLIST · ORDERED FROM LATEST RELEASE",
-        sec1_bar_r: "16:9 CINEMATIC FORMAT · FILM GRAIN & HIGH CONTRAST",
-        sec1_list_title: "Selected Music Videos & Works",
-        vid_1_sub: "Official music video",
-        vid_2_sub: "Music video / Conceptual piece",
-        vid_3_sub: "Released music video series",
-        vid_4_sub: "Experimental music videos",
-        vid_5_title: "Short Films & Visual Essays on YouTube",
-        vid_5_sub: "Short works, chapters including La Pecera, and expanded audiovisual pieces",
-        sec1_lang_k: "VISUAL LANGUAGE",
-        sec1_lang_t: "Cinematic editing, negative space, and contrast",
-        sec1_lang_p1: "Condor Neck's music videos function both as autonomous experimental films and as the visual core of its live staging. The imagery explores extreme contrasts, synthetic surfaces, silhouettes, reflections, and formal economy, rejecting glossy CGI aesthetics in favor of film grain and physical atmosphere.",
-        sec1_lang_p2: "Each work combines author-driven direction, hybrid visual generation, and rhythmic montage in close dialogue with Mathilda's Rioplatense synthetic voice and raw electric/electronic instrumentation.",
-        sec1_lang_btn: "See Live Show & Installation projection ↓",
-        gallery_title: "VISUAL ARCHIVE · STILLS & STUDIO SCENES",
-        ph_1: "ARCHITECTURE / CONTRAST",
-        ph_2: "LIVE VOCALS & DRUMS",
-        ph_3: "ANALOG SESSION / RHODES",
-        sec2_idx: "02 / SOUND ARCHIVE",
+        sec1_yt: "YOUTUBE PLAYLIST ↗",
+        sec1_cap1: "OFFICIAL PLAYLIST · ORDERED FROM LATEST UPLOAD",
+        sec1_cap2: "16:9 CINEMATIC · FILM GRAIN",
+        sec1_list_title: "INDEX OF WORKS & MUSIC VIDEOS",
+        v_1: "Official music video",
+        v_2: "Music video / Conceptual piece",
+        v_3: "Released music video series",
+        v_4: "Experimental music videos",
+        v_5_t: "Shorts & Visual Essays on YouTube",
+        v_5_d: "Episodes such as La Pecera and expanded works",
+        sec1_lang_p: "Cinematic editing built on stark contrast, silhouettes, reflections, and formal economy: standalone works of experimental cinema that simultaneously form the visual core of the live performance.",
+        sec2_idx: "02 // SOUND",
         sec2_title: "Music, Catalog & Analog Production",
-        studio_fig: "SOUND LABORATORY · HARDWARE & TAPE",
-        sec2_dev_k: "IN DEVELOPMENT · UPCOMING ALBUM",
+        sec2_cat_t: "SELECTED CATALOG · SUDAMÉRICA ELECTRÓNICA",
+        sec2_dev_lbl: "IN DEVELOPMENT · UPCOMING ALBUM",
         sec2_dev_t: "New Experimental Microtonal Rock Album",
         sec2_dev_p: "An investigation into non-tempered tuning systems, saturated guitars, rhythmic density, and Rioplatense synthetic vocals, deepening the visceral intersection of experimental rock, noise, and raw electronics.",
-        sec2_cat_t: "Discography & Published Catalog",
-        sec2_cat_p: "Anchored by the album <strong>Melody Parado</strong> and dozens of releases via <strong>Sudamérica Electrónica</strong>, the catalog spans dense electronics, gritty drum and bass, downtempo, and unfiltered guitars:",
-        sec2_proc_k: "PRODUCTION WORKFLOW",
-        sec2_proc_t: "Hybrid Process & Analog Sound Work",
-        sec2_proc_p: "Production bridges human songwriting, AI tools, and digital processing (<strong>Ableton Live</strong>, DSP Mantra, Neural DSP) with physical mixing on a <strong>48-channel analog Behringer console</strong> and open-reel tape, working with dry stems and real texture instead of artificial reverb.",
-        sec3_idx: "03 / STAGE, SPACE & APPARATUS",
+        sec2_wf_t: "Hybrid Workflow & Analog Sound Processing",
+        sec2_wf_p: "Bridges human songwriting, AI tools, and digital processing (<strong>Ableton Live</strong>, DSP Mantra, Neural DSP) with physical mixing on a <strong>48-channel Behringer analog console</strong> and open-reel tape, working with dry stems and physical texture.",
+        sec3_idx: "03 // STAGE & ROOM",
         sec3_title: "Live Show & Expanded Cinema — Technical Proposal",
-        sec3_badge: "16:9 CINEMATIC FORMAT · LARGE SCALE",
-        sec3_con_k: "SCENIC CONCEPT & AUDIOVISUAL INSTALLATION",
-        sec3_con_t: "From music videos to immersive space",
-        sec3_con_p1: "Building directly from its body of music videos, Condor Neck expands into <strong>Live Show</strong>, expanded cinema, and audiovisual installation formats. Visual works are conceived specifically for large-format screens, creating an immersive experience where moving image, sound, and architectural space operate as a single atmospheric unit.",
-        sec3_con_p2: "Both live and exhibition setups rely on extreme contrast, silhouettes, reflections, and rigorous formal economy where void and light structure the scene, with <strong>Mathilda</strong> as the vocal and visual presence articulating the performative threshold between human and synthetic.",
-        mod_1_t: "1. Audiovisual Live Show",
-        mod_1_s: "Live set of electronic music, experimental rock, and synchronized large-format cinematic visuals.",
-        mod_2_t: "2. Installation / Expanded Cinema Room",
-        mod_2_s: "Continuous, autonomous screening in a darkened independent gallery room (format exhibited at Bancor and media-art spaces).",
-        live_fig: "CONTROL APPARATUS & PERFORMANCE",
-        r1_t: "01 · Visual Apparatus",
-        r1_1: "Large-format LED screen occupying the widest possible surface of the main gallery wall or stage.",
-        r1_2: "High-definition resolution prioritizing contrast, deep blacks, and accurate detail reproduction in low-light visuals.",
-        r1_3: "Continuous loop playback of 4 to 5 audiovisual pieces in 16:9 cinematic format (in installation mode).",
-        r1_4: "Autonomous playback system throughout the exhibition run or live synchronization.",
-        r2_t: "02 · Spatial Setup",
-        r2_s: "DARKENED ROOM",
-        r2_1: "Darkened room or partial light control to preserve deep black levels on screen.",
-        r2_2: "Minimal, zoned lighting avoiding any direct light spill onto the LED or projection surface.",
-        r2_3: "Benches or seating placed along the opposite wall to invite extended viewing and deep listening.",
+        sec3_badge: "16:9 LARGE FORMAT",
+        sec3_c_lbl: "STAGE CONCEPT & AUDIOVISUAL INSTALLATION",
+        sec3_c_p1: "Extending its body of music videos, Condor Neck projects its universe into <strong>Live Show</strong>, expanded cinema, and audiovisual installation formats. Visual works are conceived specifically for large-scale screens, delivering an immersive experience where moving image, sound, and architectural space act as a single atmospheric unit.",
+        sec3_c_p2: "Stage and exhibition setups work with stark contrast, silhouettes, reflections, and formal rigor where void and light structure the room, with <strong>Mathilda</strong> serving as the vocal and visual presence bridging human and synthetic performance.",
+        sec3_mod_lbl: "PRESENTATION FORMATS",
+        sec3_m1_t: "01. Audiovisual Live Show",
+        sec3_m1_d: "Live set combining electronic music, experimental rock, and synchronized large-format cinematic visuals.",
+        sec3_m2_t: "02. Expanded Cinema Installation / Screening Room",
+        sec3_m2_d: "Continuous, autonomous loop presentation in a darkened independent room (format exhibited at Bancor and media art spaces).",
+        r1_1: "Large-format LED screen occupying the largest possible surface of the main gallery or stage wall.",
+        r1_2: "High-definition resolution prioritizing deep blacks, contrast, and shadow detail in low-key visuals.",
+        r1_3: "Continuous loop playback of 4 to 5 works in 16:9 cinematic format (in installation mode).",
+        r1_4: "Autonomous playback system throughout exhibition hours or live synchronization.",
+        r2_1: "Darkened room or partial lighting control to preserve deep screen blacks.",
+        r2_2: "Minimal, zoned lighting avoiding any direct light spill onto the LED surface.",
+        r2_3: "Benches or seating along the opposite wall to encourage sustained viewing and listening.",
         r2_4: "Contemplative environment aligned with expanded cinema and immersive listening.",
-        r3_t: "03 · Sound System",
-        r3_1: "Stereo sound system via two professional speakers with extended low-end response and crisp high-frequency definition.",
-        r3_2: "Cinematic presence calibrated for enveloping listening inside the space.",
-        r3_3: "Acoustic autonomy from surrounding exhibition rooms in independent gallery setups.",
-        r4_t: "04 · Operation & Stability",
-        r4_s: "LOW MAINTENANCE",
-        r4_1: "Continuous, autonomous operation throughout full exhibition hours in installation format.",
-        r4_2: "Stable technical setup requiring minimal operational maintenance once calibrated and installed.",
-        r4_3: "Focus on a direct, high-impact audiovisual experience centered on moving image, music, and atmosphere.",
-        sec4_idx: "04 / AUTHORSHIP & CREDITS",
-        sec4_title: "Jorge Castro (Fisternni) & Project Credits",
-        sec4_k: "DIRECTION, COMPOSITION & PRODUCTION",
-        sec4_sub: "MFA Digital Arts (MICA, USA) · Prof. in Painting & Fine Arts",
-        sec4_p1: "Multimedia and sound artist based in Córdoba, Argentina, with an extensive trajectory in experimental video, installation, electronic music, digital art, and hybrid processes bridging technology and body. A pioneer in integrating digital tools and AI as extensions of author-driven composition.",
-        sec4_p2: "Throughout his career he has produced, collaborated, and shared stages with international experimental and electronic music figures including Carsten Nicolai (Alva Noto), Byetone, Jacob Kirkegaard, Zbigniew Karkowski, and Willie Crook, while directing key new-media spaces and festivals in Córdoba.",
-        collab_title: "PROJECT COLLABORATIONS",
+        r3_1: "Stereo sound system via two full-range professional speakers with strong low-end response and crisp highs.",
+        r3_2: "Cinematic presence calibrated for enveloping sound within the room.",
+        r3_3: "Acoustic autonomy from surrounding exhibition spaces in independent room setups.",
+        r4_1: "Continuous, autonomous operation throughout full exhibition hours in installation mode.",
+        r4_2: "Stable technical footprint requiring minimal operational maintenance once calibrated.",
+        r4_3: "Direct audiovisual experience centered on moving image, music, and atmosphere.",
+        sec4_idx: "04 // AUTHORSHIP",
+        sec4_title: "Jorge Castro (Fisternni) & Credits",
+        sec4_dir_lbl: "DIRECTION, COMPOSITION & PRODUCTION",
+        sec4_bio_p: "Multimedia and sound artist based in Córdoba, Argentina, with an extensive trajectory in experimental video, installation, electronic music, digital art, and hybrid processes bridging technology and body. Pioneer in integrating digital tools and AI as an extension of author-driven composition.",
+        sec4_edu_t: "EDUCATION, RESIDENCIES & AWARDS",
+        sec4_edu_1: "<strong>Raumars Production Grant</strong> (Rauma, Finland, 2023/2024) — Art & Technology.",
+        sec4_edu_2: "<strong>MFA in Digital Arts</strong>, Maryland Institute College of Art (MICA, USA, 1999–2000) — Best Digital Art Thesis Award.",
+        sec4_ex_lbl: "EXHIBITIONS & CULTURAL DIRECTION",
+        sec4_ex_1: "<strong>International circuit:</strong> Museo Reina Sofía – Audiiosfera (Spain, 2021), Hardisk Museum (France, 2020), TSONAMI (Chile), LEM Festival (Barcelona), Ex Teresa (Mexico City), Bancor (Córdoba).",
+        sec4_ex_2: "<strong>Leadership:</strong> Director of <strong>La Cúpula Galería MediaLab</strong>, the label <strong>Sudamérica Electrónica</strong>, and the <strong>Santo Noise Festival</strong>.",
+        sec4_col_lbl: "PROJECT COLLABORATIONS",
         col_1: "Executive production",
         col_2: "Guitars",
         col_3: "Guitars & sonic texture",
-        cred_1_t: "Education & Residencies",
-        cred_1_1: "<strong>Raumars Production Residency</strong> (Rauma, Finland, 2023/2024) — Art & Technology.",
-        cred_1_2: "<strong>MFA in Digital Arts</strong>, Maryland Institute College of Art (MICA, USA, 1999–2000) — Best Digital Arts Thesis Award.",
-        cred_1_3: "<strong>Professor in Painting & Fine Arts</strong> (1991) and university chair professor (UPC, UBP, MICA).",
-        cred_2_t: "Selected Awards",
-        cred_2_1: "<strong>Limbo Award</strong> — Fundación Telefónica (Art & New Technologies, Buenos Aires, 2007).",
-        cred_2_2: "<strong>MacArthur Rockefeller New Media Nomination</strong> (New York, 2000).",
-        cred_2_3: "<strong>Video Award 2000</strong> — Contemporary Museum (Baltimore, USA).",
-        cred_2_4: "<strong>Video Incentive Award</strong> — Antorchas & Rockefeller Foundations (1998) & First Prize Electronic Installations Córdoba (1995).",
-        cred_3_t: "Exhibitions & Curation",
-        cred_3_1: "<strong>International exhibitions:</strong> Museo Reina Sofía – Audiiosfera (Spain, 2021), Hardisk Museum (France, 2020), TSONAMI (Chile), LEM Festival (Barcelona), Ex Teresa (Mexico City), Bancor (Córdoba).",
-        cred_3_2: "<strong>Cultural direction:</strong> Director of <strong>La Cúpula Galería MediaLab</strong>, the label <strong>Sudamérica Electrónica</strong>, and <strong>Santo Noise Festival</strong>.",
-        sec5_idx: "05 / PRESS, FESTIVALS & GRANTS",
-        sec5_title: "EPK / Application Dossier & Official Links",
-        sec5_badge: "READY-TO-COPY TEXTS IN ACTIVE LANGUAGE (ES / EN)",
-        epk_1_m: "SHORT BIO · FESTIVALS (~60 WORDS)",
-        epk_2_m: "MID BIO · PROGRAMMING (~115 WORDS)",
-        epk_3_m: "CURATORIAL · GRANTS & RESIDENCIES (~135 WORDS)",
-        copy_btn: "Copy text ⎘",
-        links_title: "VERIFIED OFFICIAL LINKS",
-        bio_short: "Condor Neck is the audiovisual, musical, and performance project developed by Jorge Castro (Fisternni) in Córdoba, Argentina. Combining electronic music, experimental rock, cinematic music videos, and analog workflows, it integrates Mathilda as a Rioplatense vocal and visual presence operating as a performative avatar and poetic interface between human and synthetic.",
-        bio_mid: "Developed in Córdoba, Argentina, at the intersection of La Cúpula Galería MediaLab and the label Sudamérica Electrónica, Condor Neck is the audiovisual and sound project of Jorge Castro (Fisternni), featuring collaborations with Franco Araoz, Martín Moretto, and Magnetic Hill. Within this universe, Mathilda emerges as a Rioplatense vocal and visual presence functioning as a performative avatar, expanded alter ego, and poetic interface between human, synthetic, and emotional dimensions. Its output spans 16:9 cinematic music videos, the album Melody Parado, a new experimental microtonal rock album in production, and Live Show and expanded cinema presentations.",
-        bio_cur: "Condor Neck articulates experimental music video, electronic music, media art, and stage performance under the direction of Jorge Castro (Fisternni), with Mathilda as vocal and visual interface between human and synthetic. The project embeds digital tools and AI inside a strictly author-driven chain of cinematic editing and analog console and tape mixing, projecting into Live Show and large-scale audiovisual installation formats. Execution is backed by Jorge Castro's track record: MFA in Digital Arts (MICA, USA), Raumars production fellow (Finland, 2023/2024), Limbo Award recipient (Fundación Telefónica), exhibited at Museo Reina Sofía and Hardisk Museum, and director of La Cúpula Galería MediaLab and Santo Noise Festival.",
-        toast: "Text copied to clipboard"
+        sec5_idx: "05 // PRESS & GRANTS",
+        sec5_title: "EPK / Dossier & Verified Links",
+        sec5_badge: "COPY-READY (ES / EN)",
+        epk1_lbl: "01 · SHORT BIO (~60 WORDS)",
+        epk2_lbl: "02 · MEDIUM BIO (~115 WORDS)",
+        epk3_lbl: "03 · CURATORIAL / GRANTS (~135 WORDS)",
+        copy_btn: "COPY TEXT ⎘",
+        bio_short: "Condor Neck is the audiovisual, musical, and performance project developed by Jorge Castro (Fisternni) in Córdoba, Argentina. Blending electronic music, experimental rock, cinematic music videos, and analog workflows, it integrates Mathilda as a Rioplatense vocal and visual presence operating as a performance avatar and poetic interface between human and synthetic realms.",
+        bio_medium: "Developed in Córdoba, Argentina, at the intersection of La Cúpula Galería MediaLab and the label Sudamérica Electrónica, Condor Neck is the audiovisual and sound project of Jorge Castro (Fisternni), featuring collaborations with Franco Araoz, Martín Moretto, and Magnetic Hill. Within this universe appears Mathilda, a Rioplatense vocal and visual presence operating as a performance avatar, expanded alter ego, and poetic interface between human, synthetic, and emotional dimensions. Its work encompasses 16:9 cinematic music videos, the album Melody Parado, a new experimental microtonal rock album in production, and Live Show and expanded cinema presentations.",
+        bio_curatorial: "Condor Neck weaves experimental music video, electronic music, media art, and stage performance under the direction of Jorge Castro (Fisternni), with Mathilda acting as a vocal and visual interface between human and synthetic realms. The project integrates digital tools and artificial intelligence within a strictly author-driven chain of cinematic editing and analog console-and-tape mixing, expanding into large-scale Live Show and audiovisual installation formats. Execution is backed by Jorge Castro's track record: MFA in Digital Arts (MICA, USA), Raumars production fellow (Finland, 2023/2024), Limbo Award (Fundación Telefónica), exhibited at Museo Reina Sofía and Hardisk Museum, and director of La Cúpula Galería MediaLab and the Santo Noise Festival."
       }
     };
 
-    function setLang(lang) {
-      const dict = translations[lang];
-      document.documentElement.lang = lang;
-      document.getElementById('btn-es').classList.toggle('active', lang === 'es');
-      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    let currentLang = "es";
 
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key]) {
-          el.innerHTML = dict[key];
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("btn-es").classList.toggle("active", lang === "es");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[lang][key]) {
+          el.innerHTML = i18n[lang][key];
         }
       });
 
-      document.getElementById('bio-short').textContent = dict.bio_short;
-      document.getElementById('bio-mid').textContent = dict.bio_mid;
-      document.getElementById('bio-cur').textContent = dict.bio_cur;
-      document.getElementById('toast').textContent = dict.toast;
+      document.getElementById("bio-short").textContent = i18n[lang].bio_short;
+      document.getElementById("bio-medium").textContent = i18n[lang].bio_medium;
+      document.getElementById("bio-curatorial").textContent = i18n[lang].bio_curatorial;
     }
 
-    function copyBio(id) {
-      const text = document.getElementById(id).textContent.trim();
+    function copyText(elementId) {
+      const text = document.getElementById(elementId).textContent.trim();
       navigator.clipboard.writeText(text).then(() => {
-        const toast = document.getElementById('toast');
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2200);
+        const toast = document.getElementById("toast");
+        toast.textContent = currentLang === "es" ? "TEXTO COPIADO AL PORTAPAPELES" : "COPIED TO CLIPBOARD";
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2000);
       });
     }
   </script>
